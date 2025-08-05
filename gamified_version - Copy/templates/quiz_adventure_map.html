@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Adventure Map</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka+One:wght@400&family=Nunito:wght@400;600;700&display=swap');
+        
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #f5576c 75%, #4facfe 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .title-font {
+            font-family: 'Fredoka One', cursive;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .island {
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .island:hover {
+            transform: scale(1.05);
+        }
+
+        .question-node {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .question-node:hover {
+            transform: scale(1.1);
+        }
+
+        .question-node.unlocked {
+            animation: pulse 2s infinite;
+        }
+
+        .question-node.completed {
+            background: linear-gradient(135deg, #4ade80, #22c55e);
+            color: white;
+        }
+
+        .question-node.locked {
+            background: #9ca3af;
+            color: #4b5563;
+            cursor: not-allowed;
+        }
+
+        .question-node.current {
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            color: white;
+            animation: bounce 1s infinite;
+        }
+
+        .path-line {
+            stroke: #e5e7eb;
+            stroke-width: 4;
+            stroke-linecap: round;
+            fill: none;
+            stroke-dasharray: 10, 5;
+            animation: pathFlow 2s linear infinite;
+        }
+
+        @keyframes pathFlow {
+            to { stroke-dashoffset: -15; }
+        }
+
+        .cloud {
+            background: white;
+            border-radius: 50px;
+            opacity: 0.8;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .quiz-modal {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .character {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .star {
+            animation: spin 4s linear infinite;
+        }
+
+        .option-btn {
+            transition: all 0.3s ease;
+            transform: translateY(0);
+        }
+
+        .option-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+
+        .celebration {
+            animation: bounce 0.5s ease-in-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen p-4">
+    <!-- Floating Clouds -->
+    <div class="fixed top-10 left-10 w-20 h-12 cloud" style="animation-delay: 0s;"></div>
+    <div class="fixed top-20 right-20 w-16 h-10 cloud" style="animation-delay: 2s;"></div>
+    <div class="fixed top-32 left-1/3 w-24 h-14 cloud" style="animation-delay: 4s;"></div>
+
+    <!-- Header -->
+    <div class="text-center mb-8 animate-slideIn">
+        <h1 class="title-font text-6xl text-white mb-4 drop-shadow-lg">
+            🌟 Quiz Adventure Map 🌟
+        </h1>
+        <p class="text-xl text-white font-semibold drop-shadow">
+            Explore the islands and complete challenges!
+        </p>
+        <div class="flex justify-center items-center mt-4 space-x-4">
+            <div class="bg-white/20 backdrop-blur px-4 py-2 rounded-full">
+                <span class="text-white font-bold">Score: </span>
+                <span id="totalScore" class="text-yellow-300 font-bold text-lg">0</span>
+            </div>
+            <div class="bg-white/20 backdrop-blur px-4 py-2 rounded-full">
+                <span class="text-white font-bold">⭐ Stars: </span>
+                <span id="totalStars" class="text-yellow-300 font-bold text-lg">0</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Map Container -->
+    <div class="max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
+            
+            <!-- Easy Island (Green) -->
+            <div class="island bg-gradient-to-br from-green-400 to-green-600 rounded-3xl p-8 shadow-2xl relative overflow-hidden">
+        <div class="absolute top-4 right-4 text-4xl character">🐸</div>
+        <div class="absolute bottom-4 left-4 text-3xl star">⭐</div>
+        <div class="text-center mb-6">
+            <h2 class="title-font text-3xl text-white mb-2">🌿 Easy Island</h2>
+            <p class="text-green-100 font-semibold">Beginner Level</p>
+        </div>
+        <div class="relative">
+            <svg width="100%" height="200" class="absolute top-0 left-0">
+                <path class="path-line" d="M 50,180 Q 100,150 150,120 Q 200,90 250,60 Q 300,30 350,60"/>
+            </svg>
+            <div class="flex justify-between items-center h-48">
+                <div id="easy-q1" class="question-node unlocked current" onclick="openQuestion('easy', 0)">1</div>
+                <div id="easy-q2" class="question-node locked" onclick="openQuestion('easy', 1)">2</div>
+                <div id="easy-q3" class="question-node locked" onclick="openQuestion('easy', 2)">3</div>
+                <div id="easy-q4" class="question-node locked" onclick="openQuestion('easy', 3)">4</div>
+                <div id="easy-q5" class="question-node locked" onclick="openQuestion('easy', 4)">5</div>
+                <div id="easy-q6" class="question-node locked" onclick="openQuestion('easy', 5)">6</div>
+                <div id="easy-q7" class="question-node locked" onclick="openQuestion('easy', 6)">7</div>
+                <div id="easy-q8" class="question-node locked" onclick="openQuestion('easy', 7)">8</div>
+                <div id="easy-q9" class="question-node locked" onclick="openQuestion('easy', 8)">9</div>
+                <div id="easy-q10" class="question-node locked" onclick="openQuestion('easy', 9)">10</div>
+            </div>
+        </div>
+    </div>
+
+            <!-- Medium Island (Yellow) -->
+            <div class="island bg-gradient-to-br from-yellow-400 to-orange-500 rounded-3xl p-8 shadow-2xl relative overflow-hidden">
+                <div class="absolute top-4 right-4 text-4xl character">🦁</div>
+                <div class="absolute bottom-4 left-4 text-3xl star">⭐</div>
+                <div class="text-center mb-6">
+                    <h2 class="title-font text-3xl text-white mb-2">🏔️ Medium Island</h2>
+                    <p class="text-yellow-100 font-semibold">Intermediate Level</p>
+                </div>
+                <div class="relative">
+                    <svg width="100%" height="200" class="absolute top-0 left-0">
+                        <path class="path-line" d="M 50,180 Q 100,150 150,120 Q 200,90 250,60 Q 300,30 350,60"/>
+                    </svg>
+                    <div class="flex justify-between items-center h-48">
+                        <div id="medium-q1" class="question-node unlocked current" onclick="openQuestion('medium', 0)">1</div>
+                        <div id="medium-q2" class="question-node locked" onclick="openQuestion('medium', 1)">2</div>
+                        <div id="medium-q3" class="question-node locked" onclick="openQuestion('medium', 2)">3</div>
+                        <div id="medium-q4" class="question-node locked" onclick="openQuestion('medium', 3)">4</div>
+                        <div id="medium-q5" class="question-node locked" onclick="openQuestion('medium', 4)">5</div>
+                         <div id="medium-q6" class="question-node locked" onclick="openQuestion('medium', 5)">6</div>
+                        <div id="medium-q7" class="question-node locked" onclick="openQuestion('medium', 6)">7</div>
+                        <div id="medium-q8" class="question-node locked" onclick="openQuestion('medium', 7)">8</div>
+                        <div id="medium-q9" class="question-node locked" onclick="openQuestion('medium', 8)">9</div>
+                        <div id="medium-q10" class="question-node locked" onclick="openQuestion('medium', 9)">10</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hard Island (Red) -->
+            <div class="island bg-gradient-to-br from-red-500 to-red-700 rounded-3xl p-8 shadow-2xl relative overflow-hidden">
+                <div class="absolute top-4 right-4 text-4xl character">🐉</div>
+                <div class="absolute bottom-4 left-4 text-3xl star">⭐</div>
+                <div class="text-center mb-6">
+                    <h2 class="title-font text-3xl text-white mb-2">🌋 Hard Island</h2>
+                    <p class="text-red-100 font-semibold">Expert Level</p>
+                </div>
+                <div class="relative">
+                    <svg width="100%" height="200" class="absolute top-0 left-0">
+                        <path class="path-line" d="M 50,180 Q 100,150 150,120 Q 200,90 250,60 Q 300,30 350,60"/>
+                    </svg>
+                    <div class="flex justify-between items-center h-48">
+                        <div id="hard-q1" class="question-node unlocked current" onclick="openQuestion('hard', 0)">1</div>
+                        <div id="hard-q2" class="question-node locked" onclick="openQuestion('hard', 1)">2</div>
+                        <div id="hard-q3" class="question-node locked" onclick="openQuestion('hard', 2)">3</div>
+                        <div id="hard-q4" class="question-node locked" onclick="openQuestion('hard', 3)">4</div>
+                        <div id="hard-q5" class="question-node locked" onclick="openQuestion('hard', 4)">5</div>
+                         <div id="hard-q6" class="question-node locked" onclick="openQuestion('hard', 5)">6
+                         </div>
+                        <div id="hard-q7" class="question-node locked" onclick="openQuestion('hard', 6)">7</div>
+                        <div id="hard-q8" class="question-node locked" onclick="openQuestion('hard', 7)">8</div>
+                        <div id="hard-q9" class="question-node locked" onclick="openQuestion('hard', 8)">9</div>
+                        <div id="hard-q10" class="question-node locked" onclick="openQuestion('hard', 9)">10</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quiz Modal -->
+    <div id="quizModal" class="fixed inset-0 bg-black/50 flex items-center justify-center p-4 hidden z-50">
+        <div class="quiz-modal rounded-3xl p-8 max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-6">
+                <h3 id="modalTitle" class="title-font text-3xl text-gray-800"></h3>
+                <button onclick="closeModal()" class="text-gray-500 hover:text-gray-700 text-2xl">✕</button>
+            </div>
+            
+            <div id="questionContent" class="text-center">
+                <div id="questionIcon" class="text-6xl mb-4"></div>
+                <h4 id="questionText" class="text-xl font-bold text-gray-800 mb-6"></h4>
+                
+                <div id="optionsContainer" class="space-y-3 mb-6">
+                    <!-- Options will be populated here -->
+                </div>
+                
+                <div id="hintContainer" class="hidden bg-blue-50 border border-blue-200 rounded-lg p-4 mb-4">
+                    <div class="flex items-center mb-2">
+                        <span class="text-2xl mr-2">💡</span>
+                        <span class="font-bold text-blue-700">Hint:</span>
+                    </div>
+                    <p id="hintText" class="text-blue-600"></p>
+                </div>
+                
+                <div id="resultContainer" class="hidden mt-4">
+                    <div id="resultMessage" class="text-lg font-bold mb-4"></div>
+                    <button id="nextButton" onclick="nextQuestion()" class="bg-gradient-to-r from-blue-500 to-purple-600 text-white px-6 py-3 rounded-full font-bold hover:scale-105 transition-transform">
+                        Next Question 🚀
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Celebration Modal -->
+    <div id="celebrationModal" class="fixed inset-0 bg-black/50 flex items-center justify-center p-4 hidden z-50">
+        <div class="bg-white rounded-3xl p-8 max-w-md w-full text-center celebration">
+            <div class="text-6xl mb-4">🎉</div>
+            <h3 class="title-font text-3xl text-gray-800 mb-4">Congratulations!</h3>
+            <p id="celebrationText" class="text-lg text-gray-600 mb-6"></p>
+            <button onclick="closeCelebration()" class="bg-gradient-to-r from-green-500 to-blue-500 text-white px-6 py-3 rounded-full font-bold hover:scale-105 transition-transform">
+                Continue Adventure! 🎯
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const questionsData = {
+            easy: [
+                {
+                    question: "What color do you get when you mix red and yellow?",
+                    options: ["Purple", "Orange", "Green", "Blue"],
+                    answer: "Orange",
+                    hint: "Think about the colors of a sunset! 🌅"
+                },
+                {
+                    question: "How many legs does a spider have?",
+                    options: ["6", "8", "10", "4"],
+                    answer: "8",
+                    hint: "Count the legs on this spider: 🕷️"
+                },
+                {
+                    question: "What do bees make?",
+                    options: ["Milk", "Honey", "Butter", "Cheese"],
+                    answer: "Honey",
+                    hint: "It's sweet and golden! 🍯"
+                },
+                {
+                    question: "Which animal says 'moo'?",
+                    options: ["Sheep", "Pig", "Cow", "Horse"],
+                    answer: "Cow",
+                    hint: "This animal gives us milk! 🐄"
+                },
+                {
+                    question: "What comes after the number 9?",
+                    options: ["8", "11", "10", "12"],
+                    answer: "10",
+                    hint: "Count on your fingers: 1, 2, 3... 🖐️"
+                },
+                {
+            
+                    question: "What is the smallest natural number?",
+                    options: ["0", "1", "2", "10"],
+                    answer: "1",
+                    hint: "Natural numbers start from this positive integer! 🔢"
+                },
+                {
+                    question: "Which of these is a whole number but not a natural number?",
+                    options: ["1", "-1", "0", "2"],
+                    answer: "0",
+                    hint: "It represents 'nothing' but is important! 0️⃣"
+                },
+                {
+                    question: "What type of number is -5?",
+                    options: ["Natural", "Whole", "Integer", "Fraction"],
+                    answer: "Integer",
+                    hint: "Includes negative counterparts of natural numbers! ➖"
+                },
+                {
+                    question: "Which of these is an even number?",
+                    options: ["11", "23", "32", "45"],
+                    answer: "32",
+                    hint: "Divisible by 2 without a remainder! ✌️"
+                },
+                {
+                    question: "What is the smallest prime number?",
+                    options: ["0", "1", "2", "3"],
+                    answer: "2",
+                    hint: "The only even prime number! 🔷"
+                },
+                {
+                    question: "Which of these is a composite number?",
+                    options: ["5", "7", "11", "15"],
+                    answer: "15",
+                    hint: "Has more than two factors! #️⃣"
+                },
+                {
+                    question: "What is the LCM of 4 and 6?",
+                    options: ["2", "12", "24", "48"],
+                    answer: "12",
+                    hint: "The smallest number both can divide into! 🔍"
+                },
+                {
+                    question: "What is the HCF of 18 and 24?",
+                    options: ["2", "3", "6", "8"],
+                    answer: "6",
+                    hint: "The largest number that divides both! 🔎"
+                },
+                {
+                    question: "Which number is divisible by 3?",
+                    options: ["124", "135", "148", "161"],
+                    answer: "135",
+                    hint: "Sum of digits should be divisible by 3! 3️⃣"
+                },
+                {
+                    question: "What is the remainder when 25 is divided by 4?",
+                    options: ["0", "1", "5", "6"],
+                    answer: "1",
+                    hint: "25 ÷ 4 = 6 with this left over! ➗"
+                },
+                {
+                    question: "What is the binary equivalent of decimal 5?",
+                    options: ["101", "110", "111", "100"],
+                    answer: "101",
+                    hint: "Base-2 system using only 0s and 1s! 💻"
+                },
+                {
+                    question: "What is 3 squared (3²)?",
+                    options: ["3", "6", "9", "12"],
+                    answer: "9",
+                    hint: "Multiply the number by itself! ✖️"
+                },
+                {
+                    question: "Which fraction is proper?",
+                    options: ["5/4", "3/2", "2/3", "7/7"],
+                    answer: "2/3",
+                    hint: "Numerator is smaller than denominator! 🔽"
+                },
+                {
+                    question: "Convert 0.75 to a fraction in simplest form",
+                    options: ["1/4", "3/4", "75/100", "7/5"],
+                    answer: "3/4",
+                    hint: "75 cents is 3 quarters! 💰"
+                },
+                {
+                    question: "What is 1/2 + 1/4?",
+                    options: ["1/6", "2/6", "3/4", "1/8"],
+                    answer: "3/4",
+                    hint: "Find common denominator first! ➕"
+                },
+                {
+                    question: "What is 3/5 × 2/3?",
+                    options: ["6/15", "2/5", "5/8", "9/10"],
+                    answer: "2/5",
+                    hint: "Multiply numerators and denominators! ✖️"
+                },
+                {
+                    question: "Simplify 8/12 to lowest terms",
+                    options: ["2/3", "4/6", "1/2", "3/4"],
+                    answer: "2/3",
+                    hint: "Divide numerator and denominator by 4! 🔄"
+                },
+                {
+                    question: "Which decimal is recurring?",
+                    options: ["0.5", "0.333...", "0.25", "0.75"],
+                    answer: "0.333...",
+                    hint: "The decimal repeats forever! ♾️"
+                },
+                {
+                    question: "What is the decimal equivalent of 1/8?",
+                    options: ["0.125", "0.25", "0.5", "0.8"],
+                    answer: "0.125",
+                    hint: "Half of 0.25! ½"
+                },
+                {
+                    question: "Which of these is an improper fraction?",
+                    options: ["2/3", "5/8", "7/4", "1/2"],
+                    answer: "7/4",
+                    hint: "Numerator is larger than denominator! 🔼"
+                },
+                {
+                    question: "Convert 1 1/2 to an improper fraction",
+                    options: ["1/2", "2/2", "3/2", "4/2"],
+                    answer: "3/2",
+                    hint: "Multiply whole number by denominator, then add numerator! 🔢"
+                },
+                {
+                    question: "What is 0.1 as a fraction?",
+                    options: ["1/10", "1/100", "10/1", "1/1"],
+                    answer: "1/10",
+                    hint: "First place after decimal point! 1️⃣"
+                },
+                {
+                    question: "What is 1/3 ÷ 2?",
+                    options: ["1/6", "2/3", "3/2", "1/5"],
+                    answer: "1/6",
+                    hint: "Dividing by 2 is same as multiplying by 1/2! ➗"
+                },
+                {
+                    question: "Which number is divisible by both 2 and 3?",
+                    options: ["10", "15", "18", "25"],
+                    answer: "18",
+                    hint: "Must pass divisibility rules for both! 2️⃣3️⃣"
+                },
+                {
+                    question: "What is the next prime number after 7?",
+                    options: ["8", "9", "10", "11"],
+                    answer: "11",
+                    hint: "Only divisible by 1 and itself! 🔢"
+                },
+                {
+                    question: "What is the square root of 64?",
+                    options: ["6", "7", "8", "9"],
+                    answer: "8",
+                    hint: "8 × 8 = ? 🔲"
+                },
+                {
+                    question: "What is 2³ (2 cubed)?",
+                    options: ["4", "6", "8", "16"],
+                    answer: "8",
+                    hint: "2 × 2 × 2 = ? 3️⃣"
+                },
+                {
+                    question: "Which is the smallest composite number?",
+                    options: ["1", "2", "3", "4"],
+                    answer: "4",
+                    hint: "Has more than two factors! #️⃣"
+                },
+                {
+                    question: "What is the HCF of 15 and 20?",
+                    options: ["1", "5", "15", "20"],
+                    answer: "5",
+                    hint: "The largest number that divides both! 🔎"
+                },
+                {
+                    question: "What is the LCM of 5 and 7?",
+                    options: ["5", "7", "35", "70"],
+                    answer: "35",
+                    hint: "The smallest number both can divide into! 🔍"
+                },
+                {
+                    question: "Which number is divisible by 5?",
+                    options: ["123", "234", "345", "456"],
+                    answer: "345",
+                    hint: "Ends with 0 or 5! 5️⃣"
+                },
+                {
+                    question: "What is the remainder when 30 is divided by 7?",
+                    options: ["1", "2", "3", "4"],
+                    answer: "2",
+                    hint: "7 × 4 = 28, leaving this remainder! ➗"
+                },
+                {
+                    question: "What is the octal equivalent of decimal 8?",
+                    options: ["8", "10", "11", "100"],
+                    answer: "10",
+                    hint: "Base-8 numbering system! 8️⃣"
+                },
+                {
+                    question: "What is √25 + √16?",
+                    options: ["5", "7", "9", "11"],
+                    answer: "9",
+                    hint: "√25 = 5 and √16 = 4, then add! ➕"
+                },
+                {
+                    question: "What is 4⁻¹ (4 to the power of -1)?",
+                    options: ["-4", "0.25", "1", "4"],
+                    answer: "0.25",
+                    hint: "Negative exponent means reciprocal! 🔄"
+                },
+                {
+                    question: "Which fraction is equivalent to 0.6?",
+                    options: ["1/6", "3/5", "2/3", "6/1"],
+                    answer: "3/5",
+                    hint: "0.6 = 6/10 simplified! 6️⃣"
+                },
+                {
+                    question: "What is 2/5 + 3/10?",
+                    options: ["1/2", "7/10", "5/15", "1/3"],
+                    answer: "7/10",
+                    hint: "Convert to common denominator 10 first! ➕"
+                },
+                {
+                    question: "What is 5/6 - 1/3?",
+                    options: ["1/6", "1/2", "4/3", "2/3"],
+                    answer: "1/2",
+                    hint: "Convert 1/3 to 2/6 first! ➖"
+                },
+                {
+                    question: "What is 3/4 × 2/9?",
+                    options: ["1/6", "5/36", "6/13", "1/4"],
+                    answer: "1/6",
+                    hint: "Multiply numerators and denominators, then simplify! ✖️"
+                },
+                {
+                    question: "What is 2/3 ÷ 4/5?",
+                    options: ["8/15", "6/8", "5/6", "10/12"],
+                    answer: "5/6",
+                    hint: "Flip the second fraction and multiply! 🔄"
+                },
+                {
+                    question: "Simplify 15/20 to lowest terms",
+                    options: ["1/2", "3/4", "5/10", "15/20"],
+                    answer: "3/4",
+                    hint: "Divide numerator and denominator by 5! 🔄"
+                },
+                {
+                    question: "Which decimal terminates?",
+                    options: ["0.333...", "0.1666...", "0.25", "0.142857..."],
+                    answer: "0.25",
+                    hint: "It ends after a finite number of digits! ⏹️"
+                },
+                {
+                    question: "What is 1/5 as a decimal?",
+                    options: ["0.1", "0.2", "0.5", "1.5"],
+                    answer: "0.2",
+                    hint: "Divide 1 by 5! ➗"
+                },
+                {
+                    question: "What is 2 3/4 as an improper fraction?",
+                    options: ["6/4", "8/4", "11/4", "23/4"],
+                    answer: "11/4",
+                    hint: "Multiply whole number by denominator, then add numerator! 🔢"
+                },
+                {
+                    question: "What is 0.01 as a fraction?",
+                    options: ["1/10", "1/100", "10/1", "100/1"],
+                    answer: "1/100",
+                    hint: "Second place after decimal point! 2️⃣"
+                },
+                {
+                    question: "What is 1/8 + 3/8?",
+                    options: ["1/16", "4/16", "1/2", "4/8"],
+                    answer: "1/2",
+                    hint: "Add numerators, keep denominator same! ➕"
+                },
+                {
+                    question: "What is 7/8 - 1/4?",
+                    options: ["5/8", "6/8", "1/2", "3/4"],
+                    answer: "5/8",
+                    hint: "Convert 1/4 to 2/8 first! ➖"
+                },
+                {
+                    question: "What is 1/2 × 1/3?",
+                    options: ["1/6", "2/5", "1/5", "2/6"],
+                    answer: "1/6",
+                    hint: "Multiply numerators and denominators! ✖️"
+                },
+                {
+                    question: "What is 2/5 ÷ 1/5?",
+                    options: ["1/2", "2", "10/5", "1"],
+                    answer: "2",
+                    hint: "Dividing by 1/5 is same as multiplying by 5! 🔄"
+                },
+                {
+                    question: "Simplify 9/12 to lowest terms",
+                    options: ["1/2", "2/3", "3/4", "9/12"],
+                    answer: "3/4",
+                    hint: "Divide numerator and denominator by 3! 🔄"
+                },
+                {
+                    question: "Which is a mixed number?",
+                    options: ["5/4", "3/2", "2 1/3", "7/7"],
+                    answer: "2 1/3",
+                    hint: "Combines a whole number and a fraction! 🔢"
+                },
+                {
+                    question: "What is the decimal equivalent of 3/8?",
+                    options: ["0.125", "0.25", "0.375", "0.5"],
+                    answer: "0.375",
+                    hint: "Half of 0.75! ½"
+                },
+                {
+                    question: "What is 0.5 as a fraction in simplest form?",
+                    options: ["1/5", "5/10", "1/2", "5/100"],
+                    answer: "1/2",
+                    hint: "Half of a whole! ½"
+                },
+                {
+                    question: "What is 3/5 + 1/10?",
+                    options: ["4/15", "7/10", "4/10", "2/5"],
+                    answer: "7/10",
+                    hint: "Convert 3/5 to 6/10 first! ➕"
+                },
+                {
+                    question: "What is 4/5 - 1/2?",
+                    options: ["3/3", "3/10", "3/5", "3/7"],
+                    answer: "3/10",
+                    hint: "Convert to common denominator 10 first! ➖"
+                },
+                {
+                    question: "What is 2/3 × 3/4?",
+                    options: ["6/12", "1/2", "5/7", "6/7"],
+                    answer: "1/2",
+                    hint: "Multiply numerators and denominators, then simplify! ✖️"
+                },
+                {
+                    question: "What is 3/4 ÷ 2?",
+                    options: ["3/8", "6/4", "1/4", "5/4"],
+                    answer: "3/8",
+                    hint: "Dividing by 2 is same as multiplying by 1/2! ➗"
+                },
+                {
+                    question: "Simplify 16/24 to lowest terms",
+                    options: ["2/3", "4/6", "8/12", "16/24"],
+                    answer: "2/3",
+                    hint: "Divide numerator and denominator by 8! 🔄"
+                },
+                {
+                    question: "What is 1.25 as a mixed number?",
+                    options: ["1 1/4", "1 1/2", "1 3/4", "1 2/5"],
+                    answer: "1 1/4",
+                    hint: "0.25 equals what fraction? ¼"
+                },
+                {
+                    question: "What is the decimal equivalent of 5/8?",
+                    options: ["0.125", "0.375", "0.5", "0.625"],
+                    answer: "0.625",
+                    hint: "Half of 1.25! ½"
+                },
+                {
+                    question: "What is 0.2 + 0.3?",
+                    options: ["0.02", "0.05", "0.5", "5.0"],
+                    answer: "0.5",
+                    hint: "2 tenths + 3 tenths = ? 🔟"
+                },
+                {
+                    question: "What is 0.7 × 0.2?",
+                    options: ["0.14", "1.4", "0.014", "14"],
+                    answer: "0.14",
+                    hint: "7 × 2 = 14, then count decimal places! ✖️"
+                },
+                {
+                    question: "Which is greater: 3/4 or 2/3?",
+                    options: ["3/4", "2/3", "They're equal", "Can't compare"],
+                    answer: "3/4",
+                    hint: "Convert to common denominator 12 to compare! ↔️"
+                },
+                {
+                    question: "What is 1/10 + 2/5?",
+                    options: ["3/15", "1/2", "3/5", "5/10"],
+                    answer: "1/2",
+                    hint: "Convert 2/5 to 4/10 first! ➕"
+                },
+                {
+                    question: "What is 3/4 - 1/8?",
+                    options: ["2/4", "5/8", "1/2", "2/8"],
+                    answer: "5/8",
+                    hint: "Convert 3/4 to 6/8 first! ➖"
+                },
+                {
+                    question: "What is 1/3 × 3/5?",
+                    options: ["1/5", "3/15", "4/8", "2/5"],
+                    answer: "1/5",
+                    hint: "Multiply numerators and denominators, then simplify! ✖️"
+                },
+                {
+                    question: "What is 1/2 ÷ 1/4?",
+                    options: ["1/8", "2", "1/2", "4/2"],
+                    answer: "2",
+                    hint: "Dividing by 1/4 is same as multiplying by 4! 🔄"
+                },
+                {
+                    question: "What is the reciprocal of 3/4?",
+                    options: ["3/4", "4/3", "-3/4", "0.75"],
+                    answer: "4/3",
+                    hint: "Flip the numerator and denominator! 🔄"
+                },
+                {
+                    question: "What is 1 1/2 as an improper fraction?",
+                    options: ["1/2", "2/2", "3/2", "4/2"],
+                    answer: "3/2",
+                    hint: "Multiply whole number by denominator, then add numerator! 🔢"
+                },
+                {
+                    question: "What is 0.125 as a fraction in simplest form?",
+                    options: ["1/8", "125/1000", "1/4", "1/2"],
+                    answer: "1/8",
+                    hint: "This fraction represents half of a quarter! ½¼"
+                }
+    
+
+            ],
+            medium: [
+                {
+                    question: "What is the capital of France?",
+                    options: ["London", "Berlin", "Paris", "Rome"],
+                    answer: "Paris",
+                    hint: "This city is famous for the Eiffel Tower! 🗼"
+                },
+                {
+                    question: "How many minutes are in one hour?",
+                    options: ["50", "60", "70", "80"],
+                    answer: "60",
+                    hint: "Look at a clock face - how many minutes between numbers? 🕐"
+                },
+                {
+                    question: "Which planet is closest to the Sun?",
+                    options: ["Venus", "Earth", "Mercury", "Mars"],
+                    answer: "Mercury",
+                    hint: "It's named after the Roman messenger god! ☀️"
+                },
+                {
+                    question: "What is 7 × 8?",
+                    options: ["54", "56", "58", "52"],
+                    answer: "56",
+                    hint: "Try counting by 7s: 7, 14, 21, 28, 35, 42, 49... 🔢"
+                },
+                {
+                    question: "Which gas do plants need to make food?",
+                    options: ["Oxygen", "Nitrogen", "Carbon Dioxide", "Hydrogen"],
+                    answer: "Carbon Dioxide",
+                    hint: "It's what we breathe out! 🌱"
+                }
+            ],
+            hard: [
+                {
+                    question: "What is the square root of 144?",
+                    options: ["11", "12", "13", "14"],
+                    answer: "12",
+                    hint: "What number multiplied by itself equals 144? 🔢"
+                },
+                {
+                    question: "Who wrote 'Romeo and Juliet'?",
+                    options: ["Charles Dickens", "William Shakespeare", "Jane Austen", "Mark Twain"],
+                    answer: "William Shakespeare",
+                    hint: "This famous English playwright lived in the 16th century! 🎭"
+                },
+                {
+                    question: "What is the chemical symbol for gold?",
+                    options: ["Go", "Gd", "Au", "Ag"],
+                    answer: "Au",
+                    hint: "It comes from the Latin word 'aurum'! ✨"
+                },
+                {
+                    question: "Which ocean is the largest?",
+                    options: ["Atlantic", "Indian", "Arctic", "Pacific"],
+                    answer: "Pacific",
+                    hint: "Its name means 'peaceful' in Latin! 🌊"
+                },
+                {
+                    question: "What is the smallest prime number?",
+                    options: ["0", "1", "2", "3"],
+                    answer: "2",
+                    hint: "A prime number is only divisible by 1 and itself! 🔢"
+                }
+            ]
+        };
+
+        let currentIsland = '';
+        let currentQuestion = 0;
+        let attempts = 0;
+        let currentCorrectAnswer = '';
+let currentHint = '';
+      let currentQuestions = {
+    easy: getRandomQuestions('easy', 10),
+    medium: getRandomQuestions('medium', 8),
+    hard: getRandomQuestions('hard', 6)
+};
+
+let gameState = {
+    easy: { 
+        completed: Array(10).fill(false), 
+        current: 0 
+    },
+    medium: { 
+        completed: Array(8).fill(false), 
+        current: 0 
+    },
+    hard: { 
+        completed: Array(6).fill(false), 
+        current: 0 
+    }
+};
+
+        let totalScore = 0;
+        let totalStars = 0;
+
+
+        function getRandomQuestions(level, count) {
+    const shuffled = [...questionsData[level]].sort(() => 0.5 - Math.random());
+    return shuffled.slice(0, count);
+        }
+   
+
+function openQuestion(island, questionIndex) {
+    const node = document.getElementById(`${island}-q${questionIndex + 1}`);
+    if (node.classList.contains('locked')) return;
+
+    currentIsland = island;
+    currentQuestion = questionIndex;
+    attempts = 0;
+
+    // Get question from the pre-selected random questions
+    const question = currentQuestions[island][questionIndex];
+
+    // Update UI with question details
+    document.getElementById('modalTitle').textContent = `${island.charAt(0).toUpperCase() + island.slice(1)} Island - Question ${questionIndex + 1}`;
+    document.getElementById('questionIcon').textContent = getQuestionIcon(island);
+    document.getElementById('questionText').textContent = question.question;
+    
+    // Clear and populate options
+    const optionsContainer = document.getElementById('optionsContainer');
+    optionsContainer.innerHTML = '';
+    
+    // Shuffle options to randomize their order
+    const shuffledOptions = [...question.options].sort(() => 0.5 - Math.random());
+    
+    shuffledOptions.forEach((option, index) => {
+        const button = document.createElement('button');
+        button.className = 'option-btn w-full p-4 bg-gray-100 hover:bg-gray-200 rounded-lg font-semibold text-left transition-all';
+        button.textContent = `${String.fromCharCode(65 + index)}. ${option}`;
+        button.onclick = () => checkAnswer(option, question.answer); // Pass correct answer
+        optionsContainer.appendChild(button);
+    });
+
+    // Reset UI elements
+    document.getElementById('hintContainer').classList.add('hidden');
+    document.getElementById('resultContainer').classList.add('hidden');
+    document.getElementById('quizModal').classList.remove('hidden');
+
+    // Store the correct answer and hint
+    currentCorrectAnswer = question.answer;
+    currentHint = question.hint;
+}
+
+        function getQuestionIcon(island) {
+            const icons = {
+                easy: ['🌸', '🦋', '🌿', '🐛', '🌺','🌸', '🦋', '🌿', '🐛', '🌺'],
+                medium: ['🏔️', '🦅', '⚡', '🌟', '🏆','🏔️', '🦅', '⚡', '🌟', '🏆'],
+                hard: ['🔥', '🌋', '💎', '🗡️', '👑','🔥', '🌋', '💎', '🗡️', '👑']
+            };
+            return icons[island][currentQuestion] || '❓';
+        }
+
+        function checkAnswer(selectedAnswer, correctAnswer) {
+    attempts++;
+    const resultContainer = document.getElementById('resultContainer');
+    const resultMessage = document.getElementById('resultMessage');
+
+    if (selectedAnswer === correctAnswer) {
+        // Correct answer handling
+        resultMessage.innerHTML = `
+            <div class="text-green-600 mb-2">
+                <span class="text-4xl">✅</span>
+                <div class="text-xl font-bold">Correct!</div>
+            </div>
+        `;
+        
+        // Update score
+        const points = attempts === 1 ? 30 : attempts === 2 ? 20 : 10;
+        totalScore += points;
+        totalStars += attempts === 1 ? 3 : attempts === 2 ? 2 : 1;
+        
+        updateScoreDisplay();
+        markQuestionComplete();
+        resultContainer.classList.remove('hidden');
+        
+        // Hide options
+        document.getElementById('optionsContainer').classList.add('hidden');
+        
+    } else {
+        // Wrong answer handling
+        resultMessage.innerHTML = `
+            <div class="text-red-600 mb-4">
+                <span class="text-4xl">❌</span>
+                <div class="text-xl font-bold">Try again!</div>
+            </div>
+        `;
+        
+        // Show hint after 2 attempts
+        if (attempts >= 2) {
+            document.getElementById('hintText').textContent = currentHint;
+            document.getElementById('hintContainer').classList.remove('hidden');
+        }
+        
+        // Show result temporarily
+        resultContainer.classList.remove('hidden');
+        document.getElementById('nextButton').style.display = 'none';
+        
+        setTimeout(() => {
+            resultContainer.classList.add('hidden');
+            document.getElementById('nextButton').style.display = 'block';
+        }, 1500);
+    }
+}
+
+
+       function markQuestionComplete() {
+    const nodeId = `${currentIsland}-q${currentQuestion + 1}`;
+    const node = document.getElementById(nodeId);
+    node.classList.remove('current', 'unlocked');
+    node.classList.add('completed');
+    
+    gameState[currentIsland].completed[currentQuestion] = true;
+
+    // Unlock next question if not last
+    if (currentQuestion < currentQuestions[currentIsland].length - 1) {
+        const nextNodeId = `${currentIsland}-q${currentQuestion + 2}`;
+        const nextNode = document.getElementById(nextNodeId);
+        if (nextNode) {
+            nextNode.classList.remove('locked');
+            nextNode.classList.add('unlocked', 'current');
+        }
+        gameState[currentIsland].current = currentQuestion + 1;
+    } else {
+        // Show celebration if all are completed
+        showCelebration();
+    }
+}
+
+       function nextQuestion() {
+    closeModal();
+    
+    const completed = gameState[currentIsland].completed;
+    const allDone = completed.every(q => q === true);
+
+    if (allDone) {
+        showCelebration();
+    }
+}
+
+        function updateScoreDisplay() {
+            document.getElementById('totalScore').textContent = totalScore;
+            document.getElementById('totalStars').textContent = totalStars;
+        }
+
+        function showCelebration() {
+            const completedQuestions = gameState[currentIsland].completed.filter(q => q).length;
+            if (completedQuestions === 10) {
+                document.getElementById('celebrationText').textContent = 
+                    `🎉 Amazing! You've completed ${currentIsland.charAt(0).toUpperCase() + currentIsland.slice(1)} Island! 🎉`;
+                document.getElementById('celebrationModal').classList.remove('hidden');
+            }
+        }
+
+        function closeCelebration() {
+            document.getElementById('celebrationModal').classList.add('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('quizModal').classList.add('hidden');
+            document.getElementById('optionsContainer').classList.remove('hidden');
+        }
+
+        // Initialize the game
+        updateScoreDisplay();
+    </script>
+</body>
+</html>

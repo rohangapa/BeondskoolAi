@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gamified Practice Test</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500&display=swap" rel="stylesheet"/>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+      background: linear-gradient(-45deg, #fceabb, #f8b195, #c3cfe2, #d5f0f5);
+      background-size: 400% 400%;
+      animation: animatedGradient 15s ease infinite;
+    }
+
+    @keyframes animatedGradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .bounce {
+      animation: bounce 2s infinite;
+    }
+.glow{
+   box-shadow: 0 0 20px #0e0e0c;
+   height: 250px;
+   background-color: #f8b195;
+}
+    .glow:hover {
+      box-shadow: 0 0 20px #f7d304;
+      transition: all 0.3s ease-in-out;
+      transform: scale(1.05);
+    }
+
+    @keyframes bounce {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-12px);
+      }
+    }
+
+    .map-path {
+      position: absolute;
+      top: 120px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 0;
+    }
+.map-path2 {
+    
+    position: absolute;
+      top: 450px;
+    
+      transform: translateX(-50%);
+      z-index: 0;
+    }
+    .tooltip {
+      position: absolute;
+      background: #fff;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      color: #444;
+      border: 1px solid #ccc;
+      top: -35px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .node:hover .tooltip {
+      opacity: 1;
+    }
+
+   
+
+    @keyframes floaty {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-15px);
+      }
+    }
+    .header{
+      background-color: #ffd700;
+    }
+  </style>
+</head>
+<body class="min-h-screen relative">
+
+  <!-- Background Music -->
+  <audio autoplay loop id="bg-music">
+    <source src="https://cdn.pixabay.com/download/audio/2022/10/03/audio_9c59b9b9ee.mp3?filename=fun-kids-114361.mp3" type="audio/mpeg">
+  </audio>
+
+  
+  {% include 'components/header.html' %}
+
+ <header class="text-center py-8 px-4 shadow-lg z-10 relative bg-gradient-to-r from-pink-100 via-purple-100 to-indigo-100 
+                border border-purple-300 rounded-3xl mx-auto mt-6 max-w-4xl">
+  <h1 class="text-4xl font-bold text-purple-800">🎮 Adventure Test Map</h1>
+  <p class="text-gray-600 mt-2">Choose your quest and begin the journey!</p>
+</header>
+
+
+  <!-- Map Path -->
+  <svg class="map-path w-full h-96" viewBox="0 0 1000 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M50 250 C 250 50, 750 50, 950 250" stroke="#8b5cf6" stroke-width="5" stroke-dasharray="10,10" fill="none"/>
+  </svg>
+
+  <!-- Test Nodes -->
+  <main class="relative z-10 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 px-8 py-20">
+
+    <!-- Aptitude -->
+    <div class="flex flex-col items-center node relative glow">
+      <span class="tooltip">🧠 Start Aptitude Test!</span>
+      <img src="https://cdn-icons-png.flaticon.com/512/2883/2883758.png" alt="Aptitude" class="w-24 h-24 bounce"/>
+      <h2 class="text-lg font-bold text-blue-700 mt-4">🧩 Aptitude</h2>
+      <p class="text-center text-sm text-gray-700">Solve puzzles and logic games.</p>
+      <button onclick="playClick(); location.href='/start/1'" class="mt-2 px-4 py-2 bg-blue-600 text-white rounded-full hover:bg-blue-700 transition">Start</button>
+    </div>
+
+    <!-- English -->
+    <div class="flex flex-col items-center node relative glow">
+      <span class="tooltip">📘 Aptitude Concept Wise Test</span>
+      <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="English" class="w-24 h-24 bounce"/>
+      <h2 class="text-lg font-bold text-purple-700 mt-4">📚 Quantitaive Concept</h2>
+      <p class="text-center text-sm text-gray-700">Vocab, grammar, and stories.</p>
+      <button onclick="playClick(); location.href='/view_concepts'" class="mt-2 px-4 py-2 bg-purple-600 text-white rounded-full hover:bg-purple-700 transition">Start</button>
+    </div>
+
+    <!-- GK 
+    <div class="flex flex-col items-center node relative glow">
+      <span class="tooltip">🌍 Show off your GK!</span>
+      <img src="https://cdn-icons-png.flaticon.com/512/979/979585.png" alt="GK" class="w-24 h-24 bounce"/>
+      <h2 class="text-lg font-bold text-orange-700 mt-4">🌍 GK</h2>
+      <p class="text-center text-sm text-gray-700">Explore the world and events.</p>
+      <button onclick="playClick(); location.href='/general_knowledge_start/1'" class="mt-2 px-4 py-2 bg-orange-600 text-white rounded-full hover:bg-orange-700 transition">Start</button>
+    </div>-->
+
+    <!-- Logic 
+    <div class="flex flex-col items-center node relative glow">
+      <span class="tooltip">🧠 Ready for Logic?</span>
+      <img src="https://cdn-icons-png.flaticon.com/512/2702/2702602.png" alt="Logic" class="w-24 h-24 bounce"/>
+      <h2 class="text-lg font-bold text-pink-700 mt-4">🧠 Logic</h2>
+      <p class="text-center text-sm text-gray-700">Patterns and smart thinking!</p>
+      <button onclick="playClick(); location.href='/logical_reasoning_start/1'" class="mt-2 px-4 py-2 bg-pink-600 text-white rounded-full hover:bg-pink-700 transition">Start</button>
+    </div>-->
+  </main>
+<!-- Bottom Curve (Flipped) -->
+ <svg class="map-path2 w-full h-96 rotate-180" viewBox="0 0 1000 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M50 250 C 250 50, 750 50, 950 250" stroke="#8b5cf6" stroke-width="5" stroke-dasharray="10,10" fill="none"/>
+  </svg>
+  <br>
+  <br>
+  <br>
+  <section class="text-center text-sm text-gray-600 pb-12">
+    🌟 Keep playing and earn stars! More levels & rewards coming soon...
+  </section>
+
+  <!-- Button Click Sound -->
+  <audio id="click-sound" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c633cd25a2.mp3?filename=mouse-click-153941.mp3"></audio>
+
+  <script>
+    function playClick() {
+      document.getElementById('click-sound').play();
+    }
+  </script>
+
+  {% include 'components/footer.html' %}
+</body>
+</html>

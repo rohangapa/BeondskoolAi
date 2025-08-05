@@ -1,0 +1,459 @@
+[
+  {
+    "id": 1,
+    "gk_level": 1,
+    "category": "General Knowledge",
+    "type": "mcq",
+    "question": "What is the capital of Australia?",
+    "options": ["Sydney", "Canberra", "Melbourne", "Brisbane"],
+    "answer": "Canberra"
+  },
+  {
+    "id": 2,
+    "gk_level": 1,
+    "category": "General Knowledge",
+    "type": "mcq",
+    "question": "Which planet is known as the Red Planet?",
+    "options": ["Earth", "Mars", "Jupiter", "Venus"],
+    "answer": "Mars"
+  },
+  {
+    "id": 3,
+    "gk_level": 1,
+    "category": "General Knowledge",
+    "type": "mcq",
+    "question": "Who discovered gravity?",
+    "options": ["Albert Einstein", "Galileo", "Isaac Newton", "Nikola Tesla"],
+    "answer": "Isaac Newton"
+  },
+  {
+    "id": 4,
+    "gk_level": 1,
+    "category": "General Knowledge",
+    "type": "mcq",
+    "question": "Which gas do plants absorb from the atmosphere?",
+    "options": ["Oxygen", "Hydrogen", "Carbon Dioxide", "Nitrogen"],
+    "answer": "Carbon Dioxide"
+  },
+  {
+    "id": 5,
+    "gk_level": 1,
+    "category": "General Knowledge",
+    "type": "mcq",
+    "question": "Which is the largest ocean in the world?",
+    "options": ["Atlantic", "Indian", "Pacific", "Arctic"],
+    "answer": "Pacific"
+  },
+  {
+    "id": 6,
+    "gk_level": 1,
+    "category": "General Knowledge",
+    "type": "mcq",
+    "question": "What is the national flower of India?",
+    "options": ["Rose", "Lotus", "Marigold", "Lily"],
+    "answer": "Lotus"
+  },
+  {
+    "id": 7,
+    "gk_level": 1,
+    "category": "General Knowledge",
+    "type": "mcq",
+    "question": "Which country is known as the Land of the Rising Sun?",
+    "options": ["China", "Japan", "Thailand", "South Korea"],
+    "answer": "Japan"
+  },
+  {
+    "id": 8,
+    "gk_level": 1,
+    "category": "General Knowledge",
+    "type": "mcq",
+    "question": "How many continents are there on Earth?",
+    "options": ["5", "6", "7", "8"],
+    "answer": "7"
+  },
+  {
+    "id": 9,
+    "gk_level": 1,
+    "category": "General Knowledge",
+    "type": "mcq",
+    "question": "Which metal is liquid at room temperature?",
+    "options": ["Iron", "Aluminium", "Mercury", "Zinc"],
+    "answer": "Mercury"
+  },
+  {
+    "id": 10,
+    "gk_level": 1,
+    "category": "General Knowledge",
+    "type": "mcq",
+    "question": "What is the currency of the United Kingdom?",
+    "options": ["Euro", "Pound", "Dollar", "Yen"],
+    "answer": "Pound"
+  },
+
+  {
+    "id": 11,
+    "gk_level": 2,
+    "category": "General Knowledge",
+    "type": "mcq",
+    "question": "Which country gifted the Statue of Liberty to the USA?",
+    "options": ["France", "Italy", "Germany", "UK"],
+    "answer": "France"
+  },
+  {
+    "id": 12,
+    "gk_level": 2,
+    "category": "General Knowledge",
+    "type": "mcq",
+    "question": "Who was the first man on the Moon?",
+    "options": ["Yuri Gagarin", "Neil Armstrong", "Buzz Aldrin", "John Glenn"],
+    "answer": "Neil Armstrong"
+  },
+  {
+    "id": 13,
+    "gk_level": 2,
+    "category": "General Knowledge",
+    "type": "mcq",
+    "question": "What is the longest river in the world?",
+    "options": ["Amazon", "Nile", "Yangtze", "Mississippi"],
+    "answer": "Nile"
+  },
+  {
+    "id": 14,
+    "gk_level": 2,
+    "category": "General Knowledge",
+    "type": "mcq",
+    "question": "Which Indian city is known as the Pink City?",
+    "options": ["Udaipur", "Jaipur", "Jodhpur", "Agra"],
+    "answer": "Jaipur"
+  },
+  {
+    "id": 15,
+    "gk_level": 2,
+    "category": "General Knowledge",
+    "type": "mcq",
+    "question": "In which year did India gain independence?",
+    "options": ["1945", "1946", "1947", "1950"],
+    "answer": "1947"
+  },
+  {
+    "id": 16,
+    "gk_level": 2,
+    "category": "General Knowledge",
+    "type": "mcq",
+    "question": "Which is the smallest planet in our solar system?",
+    "options": ["Venus", "Earth", "Mars", "Mercury"],
+    "answer": "Mercury"
+  },
+  {
+    "id": 17,
+    "gk_level": 2,
+    "category": "General Knowledge",
+    "type": "mcq",
+    "question": "What does ‘www’ stand for in a website browser?",
+    "options": ["World Wide Web", "Web World Wide", "Wide Web World", "None"],
+    "answer": "World Wide Web"
+  },
+  {
+    "id": 18,
+    "gk_level": 2,
+    "category": "General Knowledge",
+    "type": "mcq",
+    "question": "Who wrote the Indian National Anthem?",
+    "options": ["Mahatma Gandhi", "Rabindranath Tagore", "Subhash Chandra Bose", "Jawaharlal Nehru"],
+    "answer": "Rabindranath Tagore"
+  },
+  {
+    "id": 19,
+    "gk_level": 2,
+    "category": "General Knowledge",
+    "type": "mcq",
+    "question": "What is the main ingredient in 'sushi'?",
+    "options": ["Rice", "Fish", "Noodles", "Soy"],
+    "answer": "Rice"
+  },
+  {
+    "id": 20,
+    "gk_level": 2,
+    "category": "General Knowledge",
+    "type": "mcq",
+    "question": "Which city is known as the City of Lakes?",
+    "options": ["Bhopal", "Udaipur", "Srinagar", "Nainital"],
+    "answer": "Udaipur"
+  },
+
+  {
+    "id": 21,
+    "gk_level": 3,
+    "category": "General Knowledge",
+    "type": "mcq",
+    "question": "Which country has the most natural lakes?",
+    "options": ["USA", "Canada", "Brazil", "Russia"],
+    "answer": "Canada"
+  },
+  {
+    "id": 22,
+    "gk_level": 3,
+    "category": "General Knowledge",
+    "type": "mcq",
+    "question": "What is the study of weather called?",
+    "options": ["Geology", "Meteorology", "Climatology", "Oceanography"],
+    "answer": "Meteorology"
+  },
+  {
+    "id": 23,
+    "gk_level": 3,
+    "category": "General Knowledge",
+    "type": "mcq",
+    "question": "Which blood group is called the universal donor?",
+    "options": ["A", "B", "O", "AB"],
+    "answer": "O"
+  },
+  {
+    "id": 24,
+    "gk_level": 3,
+    "category": "General Knowledge",
+    "type": "mcq",
+    "question": "Who invented the telephone?",
+    "options": ["Thomas Edison", "Alexander Graham Bell", "Nikola Tesla", "James Watt"],
+    "answer": "Alexander Graham Bell"
+  },
+  {
+    "id": 25,
+    "gk_level": 3,
+    "category": "General Knowledge",
+    "type": "mcq",
+    "question": "Which is the highest civilian award in India?",
+    "options": ["Padma Shri", "Padma Bhushan", "Padma Vibhushan", "Bharat Ratna"],
+    "answer": "Bharat Ratna"
+  },
+  {
+    "id": 26,
+    "gk_level": 3,
+    "category": "General Knowledge",
+    "type": "mcq",
+    "question": "Which country is known as the Land of a Thousand Lakes?",
+    "options": ["Finland", "Sweden", "Norway", "Iceland"],
+    "answer": "Finland"
+  },
+  {
+    "id": 27,
+    "gk_level": 3,
+    "category": "General Knowledge",
+    "type": "mcq",
+    "question": "What is the capital of Canada?",
+    "options": ["Toronto", "Vancouver", "Ottawa", "Montreal"],
+    "answer": "Ottawa"
+  },
+  {
+    "id": 28,
+    "gk_level": 3,
+    "category": "General Knowledge",
+    "type": "mcq",
+    "question": "Which planet has the most moons?",
+    "options": ["Jupiter", "Saturn", "Mars", "Uranus"],
+    "answer": "Saturn"
+  },
+  {
+    "id": 29,
+    "gk_level": 3,
+    "category": "General Knowledge",
+    "type": "mcq",
+    "question": "Which country is home to the kangaroo?",
+    "options": ["New Zealand", "India", "Australia", "South Africa"],
+    "answer": "Australia"
+  },
+  {
+    "id": 30,
+    "gk_level": 3,
+    "category": "General Knowledge",
+    "type": "mcq",
+    "question": "What is the freezing point of water in Fahrenheit?",
+    "options": ["32°F", "0°F", "100°F", "212°F"],
+    "answer": "32°F"
+  },
+  {
+    "id": 31,
+    "gk_level": 1,
+    "category": "General Knowledge",
+    "type": "mcq",
+    "question": "Which country is famous for tulips and windmills?",
+    "options": ["Netherlands", "France", "Germany", "Belgium"],
+    "answer": "Netherlands"
+  },
+  {
+    "id": 32,
+    "gk_level": 1,
+    "category": "General Knowledge",
+    "type": "mcq",
+    "question": "What is the tallest mountain in the world?",
+    "options": ["K2", "Mount Everest", "Kangchenjunga", "Lhotse"],
+    "answer": "Mount Everest"
+  },
+  {
+    "id": 33,
+    "gk_level": 1,
+    "category": "General Knowledge",
+    "type": "mcq",
+    "question": "Which festival is known as the festival of lights?",
+    "options": ["Holi", "Eid", "Diwali", "Christmas"],
+    "answer": "Diwali"
+  },
+  {
+    "id": 34,
+    "gk_level": 1,
+    "category": "General Knowledge",
+    "type": "mcq",
+    "question": "Which language has the most native speakers?",
+    "options": ["English", "Mandarin Chinese", "Spanish", "Hindi"],
+    "answer": "Mandarin Chinese"
+  },
+  {
+    "id": 35,
+    "gk_level": 1,
+    "category": "General Knowledge",
+    "type": "mcq",
+    "question": "Which Indian state is known as the Land of Five Rivers?",
+    "options": ["Punjab", "Haryana", "Uttar Pradesh", "Rajasthan"],
+    "answer": "Punjab"
+  },
+  {
+    "id": 36,
+    "gk_level": 2,
+    "category": "General Knowledge",
+    "type": "mcq",
+    "question": "Who was the first President of India?",
+    "options": ["Dr. Rajendra Prasad", "Jawaharlal Nehru", "Sardar Patel", "Sarvepalli Radhakrishnan"],
+    "answer": "Dr. Rajendra Prasad"
+  },
+  {
+    "id": 37,
+    "gk_level": 2,
+    "category": "General Knowledge",
+    "type": "mcq",
+    "question": "Which planet is closest to the Sun?",
+    "options": ["Earth", "Venus", "Mercury", "Mars"],
+    "answer": "Mercury"
+  },
+  {
+    "id": 38,
+    "gk_level": 2,
+    "category": "General Knowledge",
+    "type": "mcq",
+    "question": "Which vitamin is produced when the body is exposed to sunlight?",
+    "options": ["Vitamin A", "Vitamin B", "Vitamin C", "Vitamin D"],
+    "answer": "Vitamin D"
+  },
+  {
+    "id": 39,
+    "gk_level": 2,
+    "category": "General Knowledge",
+    "type": "mcq",
+    "question": "Which is the largest island in the world?",
+    "options": ["Greenland", "Australia", "Borneo", "Madagascar"],
+    "answer": "Greenland"
+  },
+  {
+    "id": 40,
+    "gk_level": 2,
+    "category": "General Knowledge",
+    "type": "mcq",
+    "question": "What is the national bird of India?",
+    "options": ["Parrot", "Eagle", "Peacock", "Pigeon"],
+    "answer": "Peacock"
+  },
+  {
+    "id": 41,
+    "gk_level": 3,
+    "category": "General Knowledge",
+    "type": "mcq",
+    "question": "Who was the first woman Prime Minister of India?",
+    "options": ["Sonia Gandhi", "Indira Gandhi", "Pratibha Patil", "Sarojini Naidu"],
+    "answer": "Indira Gandhi"
+  },
+  {
+    "id": 42,
+    "gk_level": 3,
+    "category": "General Knowledge",
+    "type": "mcq",
+    "question": "Which Indian scientist is known as the Missile Man?",
+    "options": ["APJ Abdul Kalam", "C.V. Raman", "Homi Bhabha", "Vikram Sarabhai"],
+    "answer": "APJ Abdul Kalam"
+  },
+  {
+    "id": 43,
+    "gk_level": 3,
+    "category": "General Knowledge",
+    "type": "mcq",
+    "question": "What is the full form of ISRO?",
+    "options": [
+      "Indian Space Research Organization",
+      "Indian Scientific Research Organization",
+      "Institute for Space Research Organization",
+      "Indian Satellite Research Organization"
+    ],
+    "answer": "Indian Space Research Organization"
+  },
+  {
+    "id": 44,
+    "gk_level": 3,
+    "category": "General Knowledge",
+    "type": "mcq",
+    "question": "Which Indian river is also called the 'Dakshina Ganga'?",
+    "options": ["Godavari", "Krishna", "Cauvery", "Narmada"],
+    "answer": "Godavari"
+  },
+  {
+    "id": 45,
+    "gk_level": 3,
+    "category": "General Knowledge",
+    "type": "mcq",
+    "question": "Which Indian city is famous for Charminar?",
+    "options": ["Hyderabad", "Delhi", "Lucknow", "Bhopal"],
+    "answer": "Hyderabad"
+  },
+  {
+    "id": 46,
+    "gk_level": 3,
+    "category": "General Knowledge",
+    "type": "mcq",
+    "question": "Which Indian festival celebrates the bond of brothers and sisters?",
+    "options": ["Diwali", "Holi", "Raksha Bandhan", "Navratri"],
+    "answer": "Raksha Bandhan"
+  },
+  {
+    "id": 47,
+    "gk_level": 3,
+    "category": "General Knowledge",
+    "type": "mcq",
+    "question": "Who is known as the Father of the Nation in India?",
+    "options": ["Subhash Chandra Bose", "Jawaharlal Nehru", "Mahatma Gandhi", "Sardar Patel"],
+    "answer": "Mahatma Gandhi"
+  },
+  {
+    "id": 48,
+    "gk_level": 3,
+    "category": "General Knowledge",
+    "type": "mcq",
+    "question": "Which Indian state is known for tea plantations?",
+    "options": ["Rajasthan", "Assam", "Kerala", "Goa"],
+    "answer": "Assam"
+  },
+  {
+    "id": 49,
+    "gk_level": 3,
+    "category": "General Knowledge",
+    "type": "mcq",
+    "question": "Where is the Gateway of India located?",
+    "options": ["Delhi", "Mumbai", "Kolkata", "Chennai"],
+    "answer": "Mumbai"
+  },
+  {
+    "id": 50,
+    "gk_level": 3,
+    "category": "General Knowledge",
+    "type": "mcq",
+    "question": "Which Indian classical dance is associated with Kerala?",
+    "options": ["Bharatanatyam", "Kathak", "Kuchipudi", "Kathakali"],
+    "answer": "Kathakali"
+  }
+]

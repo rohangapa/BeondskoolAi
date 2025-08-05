@@ -1,0 +1,1326 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Level {{ level }} | BeyondSkool</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500&display=swap" rel="stylesheet"/>
+ 
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka+One:wght@400&family=Nunito:wght@400;600;700&display=swap');
+        
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #f5576c 75%, #4facfe 100%);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .title-font {
+            font-family: 'Fredoka One', cursive;
+        }
+        
+        .star {
+            animation: spin 4s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .iconss {
+            animation: bounce 1s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .level-circle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .level-circle:hover {
+            transform: scale(1.1);
+        }
+
+        .level-circle.unlocked {
+            animation: pulse 2s infinite;
+        }
+
+        .level-circle.completed {
+            background: linear-gradient(135deg, #4ade80, #22c55e);
+            color: white;
+        }
+
+        .level-circle.locked {
+            background: #9ca3af;
+            color: #4b5563;
+            cursor: not-allowed;
+        }
+
+        .level-circle.current {
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            color: white;
+            animation: bounce 1s infinite;
+        }
+
+        .path-line {
+            stroke: #e5e7eb;
+            stroke-width: 4;
+            stroke-linecap: round;
+            fill: none;
+            stroke-dasharray: 10, 5;
+            animation: pathFlow 2s linear infinite;
+        }
+
+        @keyframes pathFlow {
+            to { stroke-dashoffset: -15; }
+        }
+
+        .cloud {
+            background: white;
+            border-radius: 50px;
+            opacity: 0.8;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .quiz-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        .option {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .option:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .option.correct {
+            background: rgba(40, 167, 69, 0.7);
+            animation: pulse 0.5s;
+        }
+
+        .option.incorrect {
+            background: rgba(220, 53, 69, 0.7);
+        }
+
+        .option.selected .option-circle {
+            background-color: #3b82f6;
+            border-color: #3b82f6;
+        }
+
+        .option.disabled {
+            pointer-events: none;
+        }
+
+        .option-circle {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid #9ca3af;
+            margin-right: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .option-circle::after {
+            content: '';
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: white;
+            transform: scale(0);
+            transition: transform 0.2s ease;
+        }
+
+        .option.selected .option-circle::after {
+            transform: scale(1);
+        }
+
+        .progress-bar {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .progress-fill {
+            background: linear-gradient(to right, #fbbf24, #f59e0b);
+            height: 100%;
+            transition: width 0.4s ease;
+        }
+
+        .timer {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 20px;
+            padding: 5px 15px;
+        }
+
+        .next-btn {
+            background: linear-gradient(to right, #f59e0b, #fbbf24);
+            transition: all 0.3s ease;
+        }
+
+        .next-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4);
+        }
+
+        .celebration-modal {
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(10px);
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            animation: popIn 0.4s ease-out;
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .question-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+
+        .score-animation {
+            animation: pulse 0.5s;
+        }
+        
+        .div-class {
+            height:600px;
+            margin-top:100px;
+        }
+        
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.5) translateY(-50px);
+            }
+            60% {
+                opacity: 1;
+                transform: scale(1.2) translateY(10px);
+            }
+            100% {
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            0% {
+                transform: scale(0.3);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-bounceIn {
+            animation: bounceIn 0.6s ease-out;
+        }
+
+        .animate-scaleIn {
+            animation: scaleIn 0.4s ease-out;
+        }
+
+        .animate-fadeIn {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        
+        @keyframes shakeIn {
+            0% { transform: translateX(-10px); opacity: 0; }
+            25% { transform: translateX(10px); opacity: 0.6; }
+            50% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
+            100% { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes scalePop {
+            0% { transform: scale(0.3); opacity: 0; }
+            80% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-shakeIn {
+            animation: shakeIn 0.6s ease-out;
+        }
+
+        .animate-scalePop {
+            animation: scalePop 0.5s ease-out;
+        }
+
+        .animate-fadeSlide {
+            animation: fadeSlide 0.5s ease-in-out;
+        }
+        
+        @keyframes fadeInScore {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        #totalScore, #totalStars {
+            animation: fadeInScore 0.5s ease-out;
+        }
+        
+       
+      
+       
+       
+      
+          .map-container {
+            display: flex;
+            justify-content: flex-start; /* Changed from center to flex-start */
+            align-items: center;
+            margin-top: 40px;
+            position: relative;
+            overflow-x: auto;
+            padding: 20px;
+            width: 100%;
+            scroll-behavior: smooth;
+            height: 400px;
+        }
+        
+        .level-node {
+            min-width: 300px; /* Increased from 80px */
+            height: 180px; /* Increased from 80px */
+            border-radius: 20px;
+            display: flex;
+            height: 310px;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            margin: 0 15px;
+            z-index: 2;
+            padding: 20px;
+            text-align: center;
+            background: rgba(255,255,255,0.9);
+        }
+        
+        .level-node.completed {
+            background: linear-gradient(135deg, #4ade80, #22c55e);
+            color: white;
+            transform: scale(1.05);
+        }
+        
+        .level-node.current {
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            color: white;
+            animation: pulse 1.5s infinite, bounce 2s infinite;
+            transform: scale(1.1);
+        }
+        
+        .level-node.locked {
+            background: #e5e7eb;
+            color: #6b7280;
+            cursor: not-allowed;
+        }
+        
+        .level-node.next {
+            background: linear-gradient(135deg, #93c5fd, #60a5fa);
+            color: white;
+        }
+        
+        .path-connector {
+            position: relative;
+            height: 8px;
+            min-width: 40px;
+            background: linear-gradient(to right, #fbbf24, #f59e0b);
+            z-index: 1;
+            animation: pathFlow 2s linear infinite;
+            border-radius: 10px;
+        }
+        
+        .level-badge {
+            position: absolute;
+            top: -25px;
+            font-size: 16px;
+            font-weight: bold;
+            color: white;
+            background: rgba(0,0,0,0.3);
+            padding: 5px 15px;
+            border-radius: 20px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            white-space: nowrap;
+        }
+        
+        .question-dots {
+            position: absolute;
+            bottom: -25px;
+            display: flex;
+            gap: 5px;
+        }
+        
+        .question-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(255,255,255,0.7);
+        }
+        
+        .question-dot.completed {
+            background-color: #4ade80;
+            box-shadow: 0 0 8px #4ade80;
+        }
+        
+        .hidden-levels {
+            background: rgba(255,255,255,0.2);
+            border-radius: 50px;
+            padding: 10px 20px;
+            color: white;
+            font-weight: bold;
+            margin: 0 20px;
+            backdrop-filter: blur(5px);
+            white-space: nowrap;
+        }
+        
+        .level-emoji {
+            font-size: 50px;
+            margin-bottom: 10px;
+            animation: float 4s ease-in-out infinite;
+        }
+        
+        .level-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .level-description {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+        
+        .level-progress {
+            width: 100%;
+            height: 6px;
+            background: rgba(0,0,0,0.1);
+            border-radius: 3px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+        
+        .level-progress-fill {
+            height: 100%;
+            background: white;
+            border-radius: 3px;
+            transition: width 0.3s ease;
+        }
+        
+        /* New animations */
+        @keyframes bounceIn {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(5deg); }
+            75% { transform: rotate(-5deg); }
+        }
+        
+        /* Scrollbar styling for map container */
+        .map-container::-webkit-scrollbar {
+            height: 8px;
+        }
+        
+        .map-container::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+        }
+        
+        .map-container::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.3);
+            border-radius: 10px;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .level-node {
+                min-width: 120px;
+                height: 150px;
+                margin: 0 10px;
+            }
+            
+            .level-emoji {
+                font-size: 40px;
+            }
+            
+            .level-title {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    {% include 'components/header.html' %}
+
+    <div class="div-class">
+        <!-- Floating Clouds -->
+        <div class="fixed top-10 left-10 w-20 h-12 cloud" style="animation-delay: 0s;"></div>
+        <div class="fixed top-20 right-20 w-16 h-10 cloud" style="animation-delay: 2s;"></div>
+        <div class="fixed top-32 left-1/3 w-24 h-14 cloud" style="animation-delay: 4s;"></div>
+
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <h1 class="title-font text-6xl text-white mb-4 drop-shadow-lg">
+                🌟 Level {{ level }} Challenge 🌟
+            </h1>
+            <div class="flex justify-center items-center mt-4 space-x-4">
+                <div class="bg-white/20 backdrop-blur px-4 py-2 rounded-full">
+                    <span class="text-white font-bold">Score: </span>
+                    <span id="totalScore" class="text-yellow-300 font-bold text-lg">0</span>
+                </div>
+                <div class="bg-white/20 backdrop-blur px-4 py-2 rounded-full">
+                    <span class="text-white font-bold">⭐ Stars: </span>
+                    <span id="totalStars" class="text-yellow-300 font-bold text-lg">0</span>
+                </div>
+                <div class="bg-white/20 backdrop-blur px-4 py-2 rounded-full timer">
+                    <span class="text-white font-bold">Time: </span>
+                    <span id="time" class="text-yellow-300 font-bold text-lg">15:00</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Map Container -->
+        <div class="map-container" id="levelMapContainer">
+        <!-- Levels will be added here dynamically -->
+    </div>
+
+        <!-- Quiz Container (Hidden by default) -->
+        <div id="quizContainer" class="fixed inset-0 bg-black/50 flex items-center justify-center p-4 hidden z-50">
+            <div class="quiz-container rounded-3xl p-8 max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 id="quizTitle" class="title-font text-3xl text-gray-800">Level {{ level }} - Question 1</h3>
+                </div>
+                
+                <div id="questionContent">
+                    <div id="questionIcon" class="question-icon text-center">❓</div>
+                    <h4 id="questionText" class="text-xl font-bold text-gray-800 mb-6 text-center">Loading question...</h4>
+                    
+                    <div id="optionsContainer" class="space-y-3 mb-6">
+                        <!-- Options will be populated here -->
+                    </div>
+                    
+                    <div class="flex justify-between items-center">
+                        <div class="progress">
+                            Question <span id="current-question">1</span> of <span id="total-questions">5</span>
+                        </div>
+                        <button id="nextButton" class="next-btn px-6 py-3 rounded-full font-bold" disabled>
+                            Next
+                        </button>
+                    </div>
+
+                    <div class="progress-bar w-full h-2 rounded-full mt-4">
+                        <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Celebration Modal -->
+        <div id="celebrationModal" class="fixed inset-0 bg-black/50 flex items-center justify-center p-4 hidden z-50">
+            <div class="modal-content rounded-2xl p-8 max-w-md w-full text-center">
+                <div class="text-6xl mb-4">🎉</div>
+                <h2 class="title-font text-3xl mb-4">Congratulations!</h2>
+                <p class="mb-2">You've completed Level {{ level }}!</p>
+                <p class="mb-6">You earned <span id="modal-stars" class="font-bold">0</span> ⭐ stars and scored <span id="modal-score" class="font-bold">0</span> points!</p>
+                <button id="continueButton" class="next-btn px-6 py-3 rounded-full font-bold w-full">
+                    Continue to Level {{ level + 1 }}
+                </button>
+            </div>
+        </div>
+
+        <!-- Grade Promotion Modal -->
+        <div id="gradePromotionModal" class="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-50 hidden">
+            <div class="bg-white p-8 rounded-xl shadow-xl max-w-md w-full text-center">
+                <h2 class="text-xl font-bold mb-4">🎉 Grade Completed!</h2>
+                <p class="mb-6 text-gray-700">You've completed 3 levels! Would you like to continue to the next set of levels?</p>
+                <div class="flex justify-center space-x-4">
+                    <button id="promoteYes" class="bg-green-500 text-white px-6 py-3 rounded-full font-bold hover:bg-green-600 transition">Continue</button>
+                    <button id="promoteNo" class="bg-gray-300 px-6 py-3 rounded-full font-bold hover:bg-gray-400 transition">Review</button>
+                </div>
+            </div>
+        </div>
+    </div>
+<!-- Add this modal at the bottom of your template -->
+<div id="resultsModal" class="modal fade" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title">Your Results</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row">
+          <div class="col-md-6">
+            <div class="card mb-4">
+              <div class="card-body text-center">
+                <h3 class="card-title">Score</h3>
+                <div class="display-4 text-primary" id="scoreDisplay">0/0</div>
+                <div class="progress mt-3" style="height: 20px;">
+                  <div id="scoreProgress" class="progress-bar bg-success" role="progressbar" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="card">
+              <div class="card-body text-center">
+                <h3 class="card-title">Areas to Improve</h3>
+                <div id="conceptsList" class="mt-3">
+                  <!-- Concepts will be populated here -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="wrong-answers-section mt-4">
+          <h4 class="mb-3">Questions to Review</h4>
+          <div id="wrongAnswersList" class="list-group">
+            <!-- Wrong answers will be populated here -->
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button id="practiceAgainBtn" type="button" class="btn btn-primary">Practice Weak Areas</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Add this to your existing JavaScript -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // When quiz is submitted
+  function showResultsModal(questions) {
+    const correctCount = questions.filter(q => q.userAnswer === q.answer).length;
+    const totalQuestions = questions.length;
+    const wrongAnswers = questions.filter(q => q.userAnswer !== q.answer);
+    
+    // Update score display
+    document.getElementById('scoreDisplay').textContent = `${correctCount}/${totalQuestions}`;
+    const percentage = (correctCount / totalQuestions) * 100;
+    document.getElementById('scoreProgress').style.width = `${percentage}%`;
+    
+    // Update concepts to improve
+    const conceptsElement = document.getElementById('conceptsList');
+    const wrongConcepts = [...new Set(wrongAnswers.map(q => q.concept))];
+    
+    if (wrongConcepts.length > 0) {
+      conceptsElement.innerHTML = wrongConcepts.map(concept => 
+        `<span class="badge bg-warning text-dark me-1 mb-1">${concept}</span>`
+      ).join('');
+    } else {
+      conceptsElement.innerHTML = '<p class="text-success">Great job! You mastered all concepts!</p>';
+    }
+    
+    // Update wrong answers list
+    const wrongAnswersList = document.getElementById('wrongAnswersList');
+    wrongAnswersList.innerHTML = wrongAnswers.map(q => `
+      <div class="list-group-item">
+        <div class="d-flex w-100 justify-content-between">
+          <h5 class="mb-1">${q.question}</h5>
+          <small class="text-danger">Your answer: ${q.userAnswer}</small>
+        </div>
+        <p class="mb-1">Correct answer: <strong class="text-success">${q.answer}</strong></p>
+        <small class="text-muted">Hint: ${q.hint}</small>
+      </div>
+    `).join('');
+    
+    // Show modal
+    const resultsModal = new bootstrap.Modal(document.getElementById('resultsModal'));
+    resultsModal.show();
+    
+    // Practice again button
+    document.getElementById('practiceAgainBtn').onclick = function() {
+      resultsModal.hide();
+      // Here you could implement logic to focus on weak areas
+      alert('This would launch a new quiz focusing on your weak areas!');
+    };
+  }
+  
+  // Call this when submitting your quiz
+  // You'll need to integrate this with your existing quiz submission logic
+});
+</script>
+<script>
+    const testLevel = parseInt("{{ level | safe }}");
+    const grade = parseInt("{{ grade | safe }}");
+    const questionLimits = 5; // 5 questions per level
+    let questions = [];
+    let currentIndex = 0;
+    let userAnswers = [];
+    let answeredQuestions = new Set();
+    let totalScore = 0;
+    let totalStars = 0;
+    let timer;
+    let timeLeft = 15 * 60;
+    let currentLevelNode = testLevel;
+    let firstAttemptCorrect = new Set();
+    const maxWrongAttempts = 2;
+    const hintPenalty = 30;
+    let wrongAttemptsCount = 0;
+    let globalScore = 0;
+    let globalStars = 0;
+    const wrongAttempts = {};
+    let repeated = [];
+    let fullyFailedQuestions = new Set();
+
+    try {
+        repeated = JSON.parse(localStorage.getItem("repeat_questions") || "[]");
+    } catch (e) {
+        console.warn("Invalid repeat_questions JSON");
+        localStorage.removeItem("repeat_questions");
+        repeated = [];
+    }
+
+    // Generate the level map
+    function generateLevelMap() {
+        const container = document.getElementById('levelMapContainer');
+        if (!container) return;
+
+        container.innerHTML = '';
+        
+        // Always show all previous levels and next few levels
+        const startLevel = 1; // Always start from level 1
+        const endLevel = Math.min(30, Math.max(testLevel + 2, 5)); // Show at least 5 levels
+        
+        // Add all levels from startLevel to endLevel
+        for (let level = startLevel; level <= endLevel; level++) {
+            if (level > 1) {
+                addPathConnector(container);
+            }
+            
+            if (level === testLevel) {
+                addLevelNode(container, level, 'current');
+            } else if (level < testLevel) {
+                addLevelNode(container, level, 'completed');
+            } else if (level === testLevel + 1) {
+                addLevelNode(container, level, 'next');
+            } else {
+                addLevelNode(container, level, level <= testLevel ? 'completed' : 'locked');
+            }
+        }
+        
+        // Add hidden levels indicator if there are more levels ahead
+        if (endLevel < 30) {
+            const hiddenCount = 30 - endLevel;
+            const hiddenDiv = document.createElement('div');
+            hiddenDiv.className = 'hidden-levels';
+            hiddenDiv.textContent = `+${hiddenCount} more exciting levels!`;
+            container.appendChild(hiddenDiv);
+        }
+        
+        // Scroll to current level
+        setTimeout(() => {
+            const currentLevelElement = document.querySelector('.level-node.current');
+            if (currentLevelElement) {
+                currentLevelElement.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'nearest',
+                    inline: 'center'
+                });
+            }
+        }, 100);
+    }
+ function addLevelNode(container, level, type) {
+        const levelNode = document.createElement('div');
+        levelNode.className = `level-node ${type}`;
+        
+        // Level emoji based on type and number
+        let emoji = "🔒";
+        let title = "Locked Level";
+        let description = "Complete previous levels to unlock";
+        
+        if (type !== 'locked') {
+            const emojis = ["🌟", "🚀", "🌈", "🎯", "🏆", "⚡", "🎨", "🧩", "🎮", "🏅"];
+            emoji = emojis[(level - 1) % emojis.length];
+            title = `Level ${level}`;
+            description = type === 'current' ? "Your current challenge!" : 
+                         type === 'completed' ? "Completed!" : "Coming up next!";
+        }
+        
+        // Progress calculation (for completed levels)
+        const progressPercent = type === 'completed' ? 100 : 
+                               type === 'current' ? (answeredQuestions.size / questions.length * 100) : 0;
+        
+        levelNode.innerHTML = `
+            <div class="level-emoji">${emoji}</div>
+            <div class="level-title">${title}</div>
+            <div class="level-description">${description}</div>
+            <div class="level-progress">
+                <div class="level-progress-fill" style="width: ${progressPercent}%"></div>
+            </div>
+        `;
+        
+        // Only make clickable if it's a completed or current level
+        if (type !== 'locked') {
+            levelNode.onclick = () => startLevel(level);
+        }
+        
+        // Add level badge
+        const badge = document.createElement('div');
+        badge.className = 'level-badge';
+        badge.textContent = `Level ${level}`;
+        levelNode.appendChild(badge);
+        
+        // Add question dots (5 dots representing questions)
+        if (type !== 'locked') {
+            const dotsContainer = document.createElement('div');
+            dotsContainer.className = 'question-dots';
+            
+            const isCompleted = type === 'completed';
+            
+            for (let i = 0; i < 5; i++) {
+                const dot = document.createElement('div');
+                dot.className = `question-dot ${isCompleted || (type === 'current' && i < answeredQuestions.size) ? 'completed' : ''}`;
+                dotsContainer.appendChild(dot);
+            }
+            
+            levelNode.appendChild(dotsContainer);
+        }
+        
+        container.appendChild(levelNode);
+        
+        // Add special animations for current level
+        if (type === 'current') {
+            setTimeout(() => {
+                levelNode.style.animation = 'bounceIn 2s infinite';
+            }, 300);
+        }
+    }
+
+
+    function addPathConnector(container) {
+        const path = document.createElement('div');
+        path.className = 'path-connector';
+        path.style.minWidth = '40px';
+        container.appendChild(path);
+        
+        // Add some decorative elements along the path
+        const decor = document.createElement('div');
+        decor.style.position = 'absolute';
+        decor.style.top = '50%';
+        decor.style.left = '50%';
+        decor.style.transform = 'translate(-50%, -50%)';
+        decor.style.fontSize = '20px';
+        decor.innerHTML = '✨';
+        decor.style.animation = 'float 3s ease-in-out infinite';
+        path.appendChild(decor);
+    }
+
+    // Load progress from localStorage
+    function loadProgress() {
+        const savedProgress = JSON.parse(localStorage.getItem(`level_${testLevel}_progress`)) || {};
+        totalScore = savedProgress.score || 0;
+        totalStars = savedProgress.stars || 0;
+        timeLeft = savedProgress.timeLeft || 15 * 60;
+        firstAttemptCorrect = new Set(savedProgress.firstAttemptCorrect || []);
+
+        const globalProgress = JSON.parse(localStorage.getItem("total_test_progress")) || {};
+        globalScore = globalProgress.totalScore || 0;
+        globalStars = globalProgress.totalStars || 0;
+
+        updateScoreDisplay();
+        updateTimer();
+    }
+
+    // Save progress to localStorage
+    function saveProgress() {
+        const progress = {
+            score: totalScore,
+            stars: totalStars,
+            timeLeft,
+            firstAttemptCorrect: Array.from(firstAttemptCorrect)
+        };
+        localStorage.setItem(`level_${testLevel}_progress`, JSON.stringify(progress));
+
+        const globalProgress = {
+            totalScore: globalScore,
+            totalStars: globalStars
+        };
+        localStorage.setItem("total_test_progress", JSON.stringify(globalProgress));
+    }
+
+    // Fetch questions from API
+    async function fetchQuestions() {
+        try {
+            const repeatParam = encodeURIComponent(JSON.stringify(repeated));
+            const res = await fetch(`/api/questions/${testLevel}?grade=${grade}&repeats=${repeatParam}`);
+            const data = await res.json();
+
+            if (data.status !== "success" || !Array.isArray(data.questions) || data.questions.length === 0) {
+                throw new Error("No questions returned from API");
+            }
+
+            questions = data.questions.slice(0, questionLimits);
+            userAnswers = new Array(questions.length).fill(null);
+            updateScoreDisplay();
+            if (!timer) startTimer();
+            
+        } catch (err) {
+            console.error("Fetch error:", err);
+            questions = getFallbackQuestions();
+        }
+    }
+
+    // Start a level
+    function startLevel(levelNum) {
+        if (levelNum > testLevel) {
+            alert("Please complete previous levels first!");
+            return;
+        }
+
+        if (!questions || questions.length === 0) {
+            alert("Questions not loaded yet. Please wait.");
+            return;
+        }
+
+        currentIndex = 0;
+        showQuestion();
+        startTimer();
+    }
+
+    // Show question in quiz container
+    function showQuestion() {
+        if (!questions[currentIndex]) {
+            console.warn("Question not available at index:", currentIndex);
+            return;
+        }
+
+        const q = questions[currentIndex];
+        document.getElementById('quizTitle').textContent = `Level ${testLevel} - Question ${currentIndex + 1}`;
+        document.getElementById('questionText').textContent = q.question;
+
+        const questionIcon = document.getElementById('questionIcon');
+        const icons = ["🧠", "❓", "🤔", "💡", "📚"];
+        questionIcon.textContent = icons[currentIndex % icons.length];
+
+        const optionsContainer = document.getElementById('optionsContainer');
+        optionsContainer.innerHTML = '';
+
+        q.options.forEach(opt => {
+            const option = document.createElement('div');
+            option.className = 'option p-4 rounded-lg cursor-pointer mb-2 flex items-center';
+            option.innerHTML = `<div class="option-circle"></div><span>${opt}</span>`;
+
+            option.addEventListener('click', () => {
+                document.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+                option.classList.add('selected');
+                document.getElementById('nextButton').disabled = false;
+            });
+
+            optionsContainer.appendChild(option);
+        });
+
+        document.getElementById('current-question').textContent = currentIndex + 1;
+        document.getElementById('total-questions').textContent = questions.length;
+        document.getElementById('progress-fill').style.width = `${((currentIndex + 1) / questions.length) * 100}%`;
+        document.getElementById('nextButton').disabled = true;
+        document.getElementById('nextButton').textContent = 'Submit Answer';
+        document.getElementById('nextButton').onclick = checkAnswer;
+        document.getElementById('quizContainer').classList.remove('hidden');
+    }
+
+    // Check user's answer
+    function checkAnswer() {
+        let isCorrect = false;
+        let selectedText = "";
+        const q = questions[currentIndex];
+        const correctAnswer = q.answer;
+        const isFirstAttempt = !answeredQuestions.has(currentIndex);
+
+        const selectedOption = document.querySelector('.option.selected');
+       /* if (!selectedOption) {
+            alert("Please select an option.");
+            return;
+        }*/
+
+        selectedText = selectedOption.querySelector('span').textContent;
+        if(isNaN(selectedText)){
+            isCorrect = (selectedText) === correctAnswer;
+        
+        }else{
+            isCorrect = parseInt(selectedText) === correctAnswer;
+        }
+        const optionsContainer = document.getElementById('optionsContainer');
+        optionsContainer.innerHTML = "";
+       if (!isCorrect) {
+        wrongAttempts[currentIndex] = (wrongAttempts[currentIndex] || 0) + 1;
+        
+        // If user fails same question 3 times
+        if (wrongAttempts[currentIndex] >= 3) {
+            fullyFailedQuestions.add(currentIndex);
+            
+            // Add question to repeat list for future practice
+            if (!repeated.includes(q.question)) {
+                repeated.push(q.question);
+                localStorage.setItem("repeat_questions", JSON.stringify(repeated));
+            }
+            
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = `
+                <div class="flex flex-col items-center text-red-600">
+                    <span class="text-5xl mb-2">📚</span>
+                    <div class="text-xl font-bold text-center mb-4">
+                        You've struggled with this concept.<br>
+                        Let's review it before continuing.
+                    </div>
+                    <div class="text-lg mb-4">
+                        <strong>Question:</strong> ${q.question}<br>
+                        <strong>Correct answer:</strong> ${correctAnswer}
+                    </div>
+                    <div class="flex gap-4">
+                        <button onclick="closeQuiz()" class="px-5 py-2 bg-blue-500 text-white rounded-lg">
+                            Learn Concepts
+                        </button>
+                        <button onclick="showQuestion()" class="px-5 py-2 bg-gray-200 rounded-lg">
+                            Try Again
+                        </button>
+                    </div>
+                </div>
+            `;
+            return;
+        }
+    }
+        if (isFirstAttempt) {
+            const questionData = {
+                level: testLevel,
+                question: q.question,
+                selected: selectedText,
+                correct: correctAnswer,
+                isCorrect: isCorrect
+            };
+
+            userAnswers[currentIndex] = questionData;
+            answeredQuestions.add(currentIndex);
+        }
+
+        if (isCorrect) {
+            optionsContainer.innerHTML = `
+                <div class="flex flex-col items-center justify-center text-green-600 animate-bounceIn">
+                    <span class="text-6xl mb-2 animate-scaleIn">✅</span>
+                    <div class="text-2xl font-extrabold animate-fadeIn">Correct!</div>
+                </div>
+            `;
+
+            if (isFirstAttempt) {
+                totalScore += 30;
+                totalStars += 1;
+                firstAttemptCorrect.add(currentIndex);
+            } else if (!firstAttemptCorrect.has(currentIndex)) {
+                totalScore += 20;
+                firstAttemptCorrect.add(currentIndex);
+            }
+
+            globalScore = totalScore;
+            globalStars = totalStars;
+
+            animateScore();
+            updateScoreDisplay();
+            saveProgress();
+
+            confetti({ particleCount: 50, spread: 70, origin: { y: 0.6 } });
+
+            currentIndex++;
+            setTimeout(() => {
+                if (currentIndex >= questions.length) {
+                    document.getElementById('quizContainer').classList.add('hidden');
+                    showCelebration();
+                } else {
+                    showQuestion();
+                }
+            }, 1000);
+        } else {
+              wrongAttemptsCount++;
+    wrongAttempts[currentIndex] = (wrongAttempts[currentIndex] || 0) + 1;
+
+    // ✅ ADD THIS BLOCK RIGHT HERE 👇
+    if (wrongAttempts[currentIndex] >= 2) {
+        fullyFailedQuestions.add(currentIndex);
+    }
+
+    if (fullyFailedQuestions.size >= 3) {
+        optionsContainer.innerHTML = `
+            <div class="flex flex-col items-center text-red-600">
+                <span class="text-5xl mb-2">📚</span>
+                <div class="text-xl font-bold text-center">
+                    You've made multiple incorrect attempts on 3 or more questions.<br>
+                    Please review the concepts before continuing.
+                </div>
+                <button onclick="closeQuiz()" class="mt-4 px-5 py-2 bg-gray-200 rounded-lg">
+                    Learn Concepts
+                </button>
+            </div>
+        `;
+        return;
+    }
+
+
+            let wrongAnswerHTML = `
+                <div class="flex flex-col items-center text-red-600 animate-shakeIn">
+                    <span class="text-5xl mb-2 animate-scalePop">❌</span>
+                    <div class="text-2xl font-bold animate-fadeSlide">Try again!</div>
+            `;
+if (wrongAttempts[currentIndex] >= 2) {
+    fullyFailedQuestions.add(currentIndex);  // track failed questions
+
+    wrongAnswerHTML += `
+        <button id="hint-btn" class="mt-4 px-4 py-2 bg-blue-100 text-blue-800 rounded-lg animate-fadeSlide">
+            💡 Get Hint (-30 points)
+        </button>
+    `;
+}
+            wrongAnswerHTML += `
+                    <button id="retry-btn" class="mt-4 px-5 py-2 bg-orange-300 text-red-700 font-semibold text-xl rounded-lg shadow-md hover:bg-orange-400 transition-all animate-fadeSlide">
+                        Again
+                    </button>
+            `;
+
+            optionsContainer.innerHTML = wrongAnswerHTML;
+
+            if (isFirstAttempt) {
+                totalScore = Math.max(0, totalScore - 10);
+                animateScore();
+                updateScoreDisplay();
+                saveProgress();
+            }
+
+            const hintBtn = document.getElementById('hint-btn');
+            if (hintBtn) {
+                hintBtn.addEventListener('click', () => {
+                    totalScore = Math.max(0, totalScore - hintPenalty);
+                    globalScore = totalScore;
+                    animateScore();
+                    updateScoreDisplay();
+                    saveProgress();
+
+                    const hintPara = document.createElement('p');
+                    hintPara.className = "mt-4 text-blue-700 text-lg text-center";
+                    hintPara.innerText = `💡 Hint: ${q.hint}`;
+                    hintBtn.insertAdjacentElement("afterend", hintPara);
+                });
+            }
+
+            const retryBtn = document.getElementById('retry-btn');
+            if (retryBtn) {
+                retryBtn.addEventListener('click', () => {
+                    showQuestion();
+                });
+            }
+        }
+    }
+
+    // Show celebration modal when level is completed
+   function showCelebration() {
+    clearInterval(timer);
+    confetti({ particleCount: 150, spread: 100, origin: { y: 0.6 } });
+
+    document.getElementById('modal-stars').textContent = totalStars;
+    document.getElementById('modal-score').textContent = totalScore;
+
+    const continueBtn = document.getElementById('continueButton');
+    
+    // Special case for level 6
+    if (testLevel === 6) {
+        document.getElementById('celebrationModal').classList.remove('hidden');
+        continueBtn.textContent = 'Continue to Next Level';
+        continueBtn.onclick = () => {
+            window.location.href = `/start/7`;
+        };
+        
+        // Add grade promotion option
+        const modalContent = document.querySelector('.modal-content');
+        const gradePromoBtn = document.createElement('button');
+        gradePromoBtn.className = 'next-btn px-6 py-3 rounded-full font-bold w-full mt-4 bg-purple-500';
+        gradePromoBtn.textContent = 'Go to Grade 2 Questions';
+        gradePromoBtn.onclick = () => {
+            localStorage.removeItem('total_test_progress');
+            window.location.href = `/start/1?grade=${grade + 1}`;
+        };
+        modalContent.appendChild(gradePromoBtn);
+        
+        return;
+    }
+    
+    // Normal level completion (not level 3 or 6)
+    if (testLevel % 3 !== 0) {
+        const nextLevel = testLevel + 1;
+        continueBtn.textContent = `Continue to Level ${nextLevel}`;
+        continueBtn.onclick = () => window.location.href = `/start/${nextLevel}`;
+        document.getElementById('celebrationModal').classList.remove('hidden');
+        return;
+    }
+    
+    // For level 3 completion (show grade promotion modal)
+    setTimeout(() => {
+        document.getElementById('celebrationModal').classList.add('hidden');
+        document.getElementById('gradePromotionModal').classList.remove('hidden');
+    }, 1000);
+
+    document.getElementById('promoteYes').onclick = () => {
+        const nextLevel = testLevel + 1; // Continue to next level (4)
+        window.location.href = `/start/${nextLevel}`;
+    };
+
+    document.getElementById('promoteNo').onclick = () => {
+        const nextGrade = grade + 1; // Go to next grade
+        localStorage.removeItem('total_test_progress');
+        window.location.href = `/start/1?grade=${nextGrade}`;
+    };
+}
+
+    // Close quiz and redirect to concepts
+    function closeQuiz() {
+        document.getElementById('quizContainer').classList.add('hidden');
+        window.location.href = "/concepts";
+    }
+
+    // Start timer
+    function startTimer() {
+        if (timer) clearInterval(timer);
+        updateTimer();
+        timer = setInterval(() => {
+            timeLeft--;
+            updateTimer();
+            if (timeLeft <= 0) {
+                clearInterval(timer);
+                showCelebration();
+            }
+            saveProgress();
+        }, 1000);
+    }
+
+    // Update timer display
+    function updateTimer() {
+        const minutes = Math.floor(timeLeft / 60).toString().padStart(2, '0');
+        const seconds = (timeLeft % 60).toString().padStart(2, '0');
+        document.getElementById('time').textContent = `${minutes}:${seconds}`;
+    }
+
+    // Update score display
+    function updateScoreDisplay() {
+        document.getElementById('totalScore').textContent = globalScore;
+        document.getElementById('totalStars').textContent = globalStars;
+    }
+
+    // Animate score change
+    function animateScore() {
+        document.getElementById('totalScore').classList.add('score-animation');
+        document.getElementById('totalStars').classList.add('score-animation');
+        setTimeout(() => {
+            document.getElementById('totalScore').classList.remove('score-animation');
+            document.getElementById('totalStars').classList.remove('score-animation');
+        }, 500);
+    }
+
+    // Fallback questions if API fails
+    function getFallbackQuestions() {
+        return [
+            { question: "What is the capital of France?", options: ["London", "Paris", "Berlin", "Madrid"], answer: "Paris", hint: "It's known as the City of Light" },
+            { question: "Which planet is known as the Red Planet?", options: ["Venus", "Mars", "Jupiter", "Saturn"], answer: "Mars", hint: "It's named after the Roman god of war" },
+            { question: "What is 2 + 2?", options: ["3", "4", "5", "6"], answer: "4", hint: "Basic arithmetic" },
+            { question: "Who painted the Mona Lisa?", options: ["Van Gogh", "Picasso", "Da Vinci", "Michelangelo"], answer: "Da Vinci", hint: "Italian Renaissance polymath" },
+            { question: "What is the largest mammal?", options: ["Elephant", "Blue Whale", "Giraffe", "Polar Bear"], answer: "Blue Whale", hint: "Lives in the ocean" }
+        ].slice(0, questionLimits);
+    }
+
+    // Initialize when DOM is loaded
+    document.addEventListener('DOMContentLoaded', async () => {
+        generateLevelMap();
+        
+        if (testLevel === 1) {
+            resetProgress();
+        } else {
+            loadProgress();
+        }
+
+        await fetchQuestions();
+        
+        document.getElementById('nextButton').addEventListener('click', checkAnswer);
+    });
+
+    // Reset progress for level 1
+    function resetProgress() {
+        totalScore = 0;
+        totalStars = 0;
+        timeLeft = 15 * 60;
+        firstAttemptCorrect = new Set();
+        answeredQuestions = new Set();
+        userAnswers = [];
+        localStorage.removeItem(`level_1_progress`);
+        updateScoreDisplay();
+        updateTimer();
+    }
+</script>
+
+{% include 'components/footer.html' %}  
+</body>
+</html>

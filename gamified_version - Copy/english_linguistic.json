@@ -1,0 +1,462 @@
+[
+ {
+    "id": 1,
+    "linguistic_level": 1,
+    "category": "Vocabulary",
+    "type": "mcq",
+    "question": "Choose the synonym of 'happy':",
+    "options": ["Sad", "Joyful", "Angry", "Lazy"],
+    "answer": "Joyful"
+  },
+  {
+    "id": 2,
+    "linguistic_level": 1,
+    "category": "Vocabulary",
+    "type": "mcq",
+    "question": "Choose the antonym of 'cold':",
+    "options": ["Hot", "Cool", "Freezing", "Chill"],
+    "answer": "Hot"
+  },
+  {
+    "id": 3,
+    "linguistic_level": 1,
+    "category": "Grammar",
+    "type": "mcq",
+    "question": "Identify the correct sentence:",
+    "options": [
+      "He go to school.",
+      "He goes to school.",
+      "He going to school.",
+      "He gone to school."
+    ],
+    "answer": "He goes to school."
+  },
+  {
+    "id": 4,
+    "linguistic_level": 1,
+    "category": "Grammar",
+    "type": "mcq",
+    "question": "Which is a preposition?",
+    "options": ["Run", "Blue", "Under", "Quickly"],
+    "answer": "Under"
+  },
+  {
+    "id": 5,
+    "linguistic_level": 1,
+    "category": "Sentence Completion",
+    "type": "mcq",
+    "question": "She ___ playing in the park.",
+    "options": ["is", "are", "were", "be"],
+    "answer": "is"
+  },
+  {
+    "id": 6,
+    "linguistic_level": 1,
+    "category": "Reading Comprehension",
+    "type": "text",
+    "question": "Read: 'The cat sat on the mat.' Where did the cat sit?",
+    "answer": "on the mat"
+  },
+  {
+    "id": 7,
+    "linguistic_level": 1,
+    "category": "Pronunciation",
+    "type": "voice",
+    "question": "Say the word 'Elephant'",
+    "expected_pronunciation": "ˈɛl.ɪ.fənt"
+  },
+  {
+    "id": 8,
+    "linguistic_level": 1,
+    "category": "Vocabulary",
+    "type": "mcq",
+    "question": "Find the synonym of 'Fast':",
+    "options": ["Slow", "Quick", "Dull", "Low"],
+    "answer": "Quick"
+  },
+  {
+    "id": 9,
+    "linguistic_level": 1,
+    "category": "Sentence Completion",
+    "type": "mcq",
+    "question": "They ___ soccer every weekend.",
+    "options": ["play", "plays", "played", "playing"],
+    "answer": "play"
+  },
+  {
+    "id": 10,
+    "linguistic_level": 1,
+    "category": "Grammar",
+    "type": "mcq",
+    "question": "Select the plural form of 'mouse':",
+    "options": ["mouses", "mouse", "mice", "mousees"],
+    "answer": "mice"
+  },
+  {
+    "id": 11,
+    "linguistic_level": 1,
+    "category": "Linguistic Intelligence",
+    "type": "mcq",
+    "question": "Which word has a different sound?",
+    "options": ["Knight", "Night", "Right", "Fight"],
+    "answer": "Knight"
+  },
+  {
+    "id": 12,
+    "linguistic_level": 1,
+    "category": "Pronunciation",
+    "type": "voice",
+    "question": "Say the word 'Vehicle'",
+    "expected_pronunciation": "ˈviː.ɪ.kəl"
+  },
+  {
+    "id": 13,
+    "linguistic_level": 1,
+    "category": "Grammar",
+    "type": "mcq",
+    "question": "Choose the correct tense: I ___ a cake yesterday.",
+    "options": ["bake", "baked", "baking", "bakes"],
+    "answer": "baked"
+  },
+  {
+    "id": 14,
+    "linguistic_level": 1,
+    "category": "Reading Comprehension",
+    "type": "text",
+    "question": "Read: 'The dog barked loudly at the stranger.' Who did the dog bark at?",
+    "answer": "the stranger"
+  },
+  {
+    "id": 15,
+    "linguistic_level": 1,
+    "category": "Verbal Reasoning",
+    "type": "mcq",
+    "question": "Find the odd one out:",
+    "options": ["Apple", "Banana", "Carrot", "Mango"],
+    "answer": "Carrot"
+  },
+  {
+    "id": 16,
+    "linguistic_level": 1,
+    "category": "Vocabulary",
+    "type": "mcq",
+    "question": "Choose the correct spelling:",
+    "options": ["Recieve", "Receive", "Receeve", "Reseive"],
+    "answer": "Receive"
+  },
+  {
+    "id": 17,
+    "linguistic_level": 1,
+    "category": "Grammar",
+    "type": "mcq",
+    "question": "Which is an adverb?",
+    "options": ["Run", "Slowly", "Happy", "Tall"],
+    "answer": "Slowly"
+  },
+  {
+    "id": 18,
+    "linguistic_level": 1,
+    "category": "Pronunciation",
+    "type": "voice",
+    "question": "Say the word 'Engineer'",
+    "expected_pronunciation": "ˌen.dʒɪˈnɪə"
+  },
+  {
+    "id": 19,
+    "linguistic_level": 1,
+    "category": "Sentence Completion",
+    "type": "mcq",
+    "question": "We have lived here ___ 2010.",
+    "options": ["for", "since", "from", "at"],
+    "answer": "since"
+  },
+  {
+    "id": 20,
+    "linguistic_level": 1,
+    "category": "Reading Comprehension",
+    "type": "text",
+    "question": "Read: 'It rained all day, so we stayed inside.' Why did they stay inside?",
+    "answer": "It rained all day"
+  },
+  {
+    "id": 21,
+    "linguistic_level": 1,
+    "category": "Vocabulary",
+    "type": "mcq",
+    "question": "Antonym of 'strong':",
+    "options": ["Brave", "Weak", "Tough", "Bold"],
+    "answer": "Weak"
+  },
+  {
+    "id": 22,
+    "linguistic_level": 1,
+    "category": "Grammar",
+    "type": "mcq",
+    "question": "Identify the subject in the sentence: 'The birds are flying.'",
+    "options": ["The", "birds", "are", "flying"],
+    "answer": "birds"
+  },
+  {
+    "id": 23,
+    "linguistic_level": 1,
+    "category": "Pronunciation",
+    "type": "voice",
+    "question": "Say the word 'Architecture'",
+    "expected_pronunciation": "ˈɑː.kɪ.tek.tʃər"
+  },
+  {
+    "id": 24,
+    "linguistic_level": 1,
+    "category": "Sentence Formation",
+    "type": "mcq",
+    "question": "Arrange: 'school / goes / to / he'",
+    "options": [
+      "He school goes to.",
+      "To school he goes.",
+      "He goes to school.",
+      "School he goes to."
+    ],
+    "answer": "He goes to school."
+  },
+  {
+    "id": 25,
+    "linguistic_level": 1,
+    "category": "Linguistic Intelligence",
+    "type": "mcq",
+    "question": "Which pair of words rhymes?",
+    "options": ["Book - Cook", "Table - Stable", "Chair - Fair", "All of these"],
+    "answer": "All of these"
+  },
+
+ 
+  {
+    "id": 26,
+    "linguistic_level": 2,
+    "category": "Grammar",
+    "type": "mcq",
+    "question": "Which sentence is in passive voice?",
+    "options": [
+      "The dog chased the cat.",
+      "She writes a letter.",
+      "A letter was written by her.",
+      "They play cricket."
+    ],
+    "answer": "A letter was written by her."
+  },
+  {
+    "id": 27,
+    "linguistic_level": 2,
+    "category": "Vocabulary",
+    "type": "mcq",
+    "question": "Antonym of 'ancient':",
+    "options": ["Old", "New", "Antique", "Historic"],
+    "answer": "New"
+  },
+  {
+    "id": 28,
+    "linguistic_level": 2,
+    "category": "Reading Comprehension",
+    "type": "text",
+    "question": "Read: 'Alice drank a potion that made her shrink.' What did the potion do?",
+    "answer": "Made her shrink"
+  },
+  {
+    "id": 29,
+    "linguistic_level": 2,
+    "category": "Pronunciation",
+    "type": "voice",
+    "question": "Say the word 'Genre'",
+    "expected_pronunciation": "ˈʒɒn.rə"
+  },
+  {
+    "id": 30,
+    "linguistic_level": 2,
+    "category": "Verbal Reasoning",
+    "type": "mcq",
+    "question": "Complete the analogy: Book : Read :: Pen : ?",
+    "options": ["Ink", "Write", "Paper", "Author"],
+    "answer": "Write"
+  },
+  {
+    "id": 31,
+    "linguistic_level": 2,
+    "category": "Sentence Completion",
+    "type": "mcq",
+    "question": "He had to leave early ___ he was sick.",
+    "options": ["but", "because", "although", "so"],
+    "answer": "because"
+  },
+  {
+    "id": 32,
+    "linguistic_level": 2,
+    "category": "Grammar",
+    "type": "mcq",
+    "question": "Which is a conjunction?",
+    "options": ["Quickly", "Because", "Swimming", "Tall"],
+    "answer": "Because"
+  },
+  {
+    "id": 33,
+    "linguistic_level": 2,
+    "category": "Vocabulary",
+    "type": "mcq",
+    "question": "Choose the correct synonym for 'Important':",
+    "options": ["Vital", "Useless", "Casual", "Tiny"],
+    "answer": "Vital"
+  },
+  {
+    "id": 34,
+    "linguistic_level": 2,
+    "category": "Pronunciation",
+    "type": "voice",
+    "question": "Say the word 'Entrepreneur'",
+    "expected_pronunciation": "ˌɒn.trə.prəˈnɜː"
+  },
+  {
+    "id": 35,
+    "linguistic_level": 2,
+    "category": "Reading Comprehension",
+    "type": "text",
+    "question": "Read: 'The scientist discovered a new species of frog.' What did he discover?",
+    "answer": "A new species of frog"
+  },
+  {
+    "id": 36,
+    "linguistic_level": 2,
+    "category": "Sentence Formation",
+    "type": "mcq",
+    "question": "Arrange: 'in / the / plays / park / she'",
+    "options": [
+      "She in plays park the.",
+      "She plays in the park.",
+      "In the park she plays.",
+      "Park plays she in the."
+    ],
+    "answer": "She plays in the park."
+  },
+  {
+    "id": 37,
+    "linguistic_level": 2,
+    "category": "Verbal Reasoning",
+    "type": "mcq",
+    "question": "Odd one out:",
+    "options": ["Circle", "Triangle", "Square", "Apple"],
+    "answer": "Apple"
+  },
+  {
+    "id": 38,
+    "linguistic_level": 2,
+    "category": "Vocabulary",
+    "type": "mcq",
+    "question": "Find the meaning of 'benevolent':",
+    "options": ["Cruel", "Kind", "Lazy", "Strong"],
+    "answer": "Kind"
+  },
+  {
+    "id": 39,
+    "linguistic_level": 2,
+    "category": "Pronunciation",
+    "type": "voice",
+    "question": "Say the word 'Psychology'",
+    "expected_pronunciation": "saɪˈkɒl.ə.dʒi"
+  },
+
+
+  {
+    "id": 40,
+    "linguistic_level": 3,
+    "category": "Reading Comprehension",
+    "type": "text",
+    "question": "Read: 'Despite the heavy rain, the event was not cancelled.' Was the event cancelled?",
+    "answer": "No"
+  },
+  {
+    "id": 41,
+    "linguistic_level": 3,
+    "category": "Grammar",
+    "type": "mcq",
+    "question": "Choose the sentence with correct conditional structure:",
+    "options": [
+      "If I will see him, I will tell him.",
+      "If I saw him, I will tell him.",
+      "If I see him, I will tell him.",
+      "If I see him, I would tell him."
+    ],
+    "answer": "If I see him, I will tell him."
+  },
+  {
+    "id": 42,
+    "linguistic_level": 3,
+    "category": "Verbal Reasoning",
+    "type": "mcq",
+    "question": "What comes next in the sequence: ABC, DEF, GHI, ___?",
+    "options": ["JKL", "KLM", "IJK", "LMN"],
+    "answer": "JKL"
+  },
+  {
+    "id": 43,
+    "linguistic_level": 3,
+    "category": "Pronunciation",
+    "type": "voice",
+    "question": "Say the word 'Colonel'",
+    "expected_pronunciation": "ˈkɜː.nəl"
+  },
+  {
+    "id": 44,
+    "linguistic_level": 3,
+    "category": "Vocabulary",
+    "type": "mcq",
+    "question": "Meaning of 'cynical':",
+    "options": ["Trustful", "Hopeful", "Skeptical", "Joyful"],
+    "answer": "Skeptical"
+  },
+  {
+    "id": 45,
+    "linguistic_level": 3,
+    "category": "Sentence Completion",
+    "type": "mcq",
+    "question": "The movie, ___ we watched yesterday, was fantastic.",
+    "options": ["which", "that", "whom", "whose"],
+    "answer": "which"
+  },
+  {
+    "id": 46,
+    "linguistic_level": 3,
+    "category": "Linguistic Intelligence",
+    "type": "mcq",
+    "question": "Find the word with a Greek origin:",
+    "options": ["Television", "Banana", "Candle", "Chair"],
+    "answer": "Television"
+  },
+  {
+    "id": 47,
+    "linguistic_level": 3,
+    "category": "Sentence Formation",
+    "type": "mcq",
+    "question": "Rearrange: 'time / waits / none / for'",
+    "options": [
+      "None waits for time.",
+      "Time waits for none.",
+      "For none waits time.",
+      "Time none waits for."
+    ],
+    "answer": "Time waits for none."
+  },
+  {
+    "id": 48,
+    "linguistic_level": 3,
+    "category": "Pronunciation",
+    "type": "voice",
+    "question": "Say the word 'Niche'",
+    "expected_pronunciation": "niːʃ"
+  },
+  {
+    "id": 49,
+    "linguistic_level": 3,
+    "category": "Verbal Reasoning",
+    "type": "mcq",
+    "question": "Which pair is unrelated?",
+    "options": ["Doctor – Hospital", "Pilot – Plane", "Teacher – School", "Painter – Scalpel"],
+    "answer": "Painter – Scalpel"
+  }
+]

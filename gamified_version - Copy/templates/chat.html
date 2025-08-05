@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat | BeyondSkool.AI</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Voice Chat Interface */
+        .voice-interface {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 350px;
+            background: linear-gradient(145deg, #6e48aa, #9d50bb);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            padding: 20px;
+            color: white;
+            z-index: 1000;
+            display: none;
+            flex-direction: column;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .voice-interface.active {
+            display: flex;
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .voice-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .voice-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .close-voice {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+        }
+        
+        .voice-status {
+            text-align: center;
+            margin: 10px 0;
+            min-height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+        
+        .voice-animation {
+            display: flex;
+            justify-content: center;
+            margin: 15px 0;
+            height: 60px;
+        }
+        
+        .voice-bar {
+            width: 6px;
+            height: 10px;
+            background: rgba(255,255,255,0.5);
+            margin: 0 3px;
+            border-radius: 3px;
+            animation: voicePulse 1.5s infinite ease-in-out;
+        }
+        
+        .voice-bar:nth-child(1) { animation-delay: 0.1s; }
+        .voice-bar:nth-child(2) { animation-delay: 0.3s; }
+        .voice-bar:nth-child(3) { animation-delay: 0.5s; }
+        .voice-bar:nth-child(4) { animation-delay: 0.7s; }
+        .voice-bar:nth-child(5) { animation-delay: 0.9s; }
+        
+        @keyframes voicePulse {
+            0%, 100% { transform: scaleY(0.3); }
+            50% { transform: scaleY(1); }
+        }
+        
+        .voice-controls {
+            display: flex;
+            justify-content: center;
+            margin-top: 10px;
+        }
+        
+        .voice-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: white;
+            color: #6e48aa;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+        }
+        
+        .voice-btn:hover {
+            transform: scale(1.05);
+        }
+        
+        .voice-btn.listening {
+            background: #ff4d4d;
+            color: white;
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 77, 77, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(255, 77, 77, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 77, 77, 0); }
+        }
+        
+        .voice-transcript {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            padding: 10px;
+            margin-top: 15px;
+            min-height: 40px;
+            font-size: 14px;
+        }
+        
+        /* Floating Voice Button */
+        .floating-voice-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #6e48aa, #9d50bb);
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(110, 72, 170, 0.5);
+            z-index: 100;
+            transition: all 0.3s;
+        }
+        
+        .floating-voice-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 25px rgba(110, 72, 170, 0.7);
+        }
+        
+        /* Error message */
+        .voice-error {
+            color: #ffcccb;
+            font-size: 13px;
+            margin-top: 10px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="chat-container">
+        <header class="chat-header">
+            <div class="logo-container">
+                <h1 class="glow">BeyondSkool<span class="ai">.AI</span></h1>
+                <div class="ai-icon"><i class="fas fa-robot"></i></div>
+            </div>
+            <p class="tagline">Your Expert Educational Assistant</p>
+        </header>
+        
+        <div class="chat-wrapper">
+            <div class="chat-messages" id="chat-messages">
+                <div class="message bot-message">
+                    <div class="message-content">
+                        <div class="response-header">
+                            <i class="fas fa-robot"></i>
+                            <span>BeyondSkool.AI Assistant</span>
+                        </div>
+                        <div class="response-text">
+                            <p>Hello! I'm your BeyondSkool.AI assistant. I can help you with:</p>
+                            <ul>
+                                <li>Concept explanations with examples</li>
+                                <li>Problem solving step-by-step</li>
+                                <li>Study tips and techniques</li>
+                                <li>Homework assistance</li>
+                            </ul>
+                            <p>You can type your question or click the microphone button to start a voice conversation!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chat-input">
+                <form id="message-form">
+                    <input type="text" id="user-message" placeholder="Ask your educational question..." autocomplete="off">
+                    <button type="submit" id="send-button">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </form>
+                <div class="input-hint">Press Enter to send</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Voice Button -->
+    <button id="floating-voice-btn" class="floating-voice-btn">
+        <i class="fas fa-microphone"></i>
+    </button>
+
+    <!-- Voice Chat Interface -->
+    <div id="voice-interface" class="voice-interface">
+        <div class="voice-header">
+            <div class="voice-title">Voice Assistant</div>
+            <button class="close-voice" id="close-voice">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="voice-status" id="voice-status">
+            Click the microphone to start speaking
+        </div>
+        
+        <div class="voice-animation" id="voice-animation" style="display: none;">
+            <div class="voice-bar"></div>
+            <div class="voice-bar"></div>
+            <div class="voice-bar"></div>
+            <div class="voice-bar"></div>
+            <div class="voice-bar"></div>
+        </div>
+        
+        <div class="voice-transcript" id="voice-transcript"></div>
+        
+        <div class="voice-controls">
+            <button id="voice-btn" class="voice-btn">
+                <i class="fas fa-microphone"></i>
+            </button>
+        </div>
+        
+        <div id="voice-error" class="voice-error" style="display: none;"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script>
+        // Voice Recognition Setup
+        const floatingVoiceBtn = document.getElementById('floating-voice-btn');
+        const voiceInterface = document.getElementById('voice-interface');
+        const closeVoiceBtn = document.getElementById('close-voice');
+        const voiceBtn = document.getElementById('voice-btn');
+        const voiceStatus = document.getElementById('voice-status');
+        const voiceAnimation = document.getElementById('voice-animation');
+        const voiceTranscript = document.getElementById('voice-transcript');
+        const voiceError = document.getElementById('voice-error');
+        
+        let recognition;
+        let isListening = false;
+        let speechSynthesis = window.speechSynthesis;
+        let voiceInterfaceActive = false;
+        
+        // Initialize voice interface
+        function initVoiceChat() {
+            try {
+                const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                if (!SpeechRecognition) {
+                    showVoiceError("Voice recognition is not supported in your browser. Try Chrome or Edge.");
+                    voiceBtn.disabled = true;
+                    return;
+                }
+                
+                recognition = new SpeechRecognition();
+                recognition.continuous = false;
+                recognition.interimResults = true; // Enable interim results for real-time feedback
+                recognition.lang = 'en-US';
+                
+                recognition.onstart = () => {
+                    isListening = true;
+                    voiceBtn.classList.add('listening');
+                    voiceStatus.textContent = "Listening... Speak now!";
+                    voiceAnimation.style.display = "flex";
+                    voiceTranscript.textContent = "";
+                    hideVoiceError();
+                };
+                
+                recognition.onresult = (event) => {
+                    let interimTranscript = '';
+                    let finalTranscript = '';
+                    
+                    for (let i = event.resultIndex; i < event.results.length; i++) {
+                        const transcript = event.results[i][0].transcript;
+                        if (event.results[i].isFinal) {
+                            finalTranscript += transcript;
+                        } else {
+                            interimTranscript += transcript;
+                        }
+                    }
+                    
+                    // Show interim results while speaking
+                    if (interimTranscript) {
+                        voiceTranscript.textContent = interimTranscript;
+                    }
+                    
+                    // When final result is ready
+                    if (finalTranscript) {
+                        voiceTranscript.textContent = finalTranscript;
+                        voiceStatus.textContent = "Processing your question...";
+                        voiceAnimation.style.display = "none";
+                        
+                        // Send to server
+                        processVoiceQuestion(finalTranscript);
+                    }
+                };
+                
+                recognition.onerror = (event) => {
+                    console.error('Speech recognition error', event.error);
+                    
+                    let errorMessage = "Error occurred";
+                    switch(event.error) {
+                        case 'no-speech':
+                            errorMessage = "No speech detected. Try again.";
+                            break;
+                        case 'audio-capture':
+                            errorMessage = "No microphone found. Check your microphone settings.";
+                            break;
+                        case 'not-allowed':
+                            errorMessage = "Microphone access was denied. Please allow microphone access.";
+                            break;
+                        default:
+                            errorMessage = "Error: " + event.error;
+                    }
+                    
+                    voiceStatus.textContent = errorMessage;
+                    voiceAnimation.style.display = "none";
+                    voiceBtn.classList.remove('listening');
+                    isListening = false;
+                    showVoiceError(errorMessage);
+                };
+                
+                recognition.onend = () => {
+                    isListening = false;
+                    voiceBtn.classList.remove('listening');
+                    voiceAnimation.style.display = "none";
+                    
+                    if (!voiceTranscript.textContent) {
+                        voiceStatus.textContent = "Ready to listen";
+                    }
+                };
+                
+            } catch (e) {
+                console.error("Speech recognition initialization error", e);
+                showVoiceError("Failed to initialize voice recognition. Try refreshing the page.");
+                voiceBtn.disabled = true;
+            }
+        }
+        
+        function showVoiceError(message) {
+            voiceError.textContent = message;
+            voiceError.style.display = "block";
+        }
+        
+        function hideVoiceError() {
+            voiceError.style.display = "none";
+        }
+        
+        // Process voice question and get response
+        function processVoiceQuestion(question) {
+            // First add the user's question to the chat
+            addMessage(question, 'user');
+            
+            fetch('/chat', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: `message=${encodeURIComponent(question)}`
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    voiceStatus.textContent = "Error processing your question";
+                    speakResponse("Sorry, there was an error processing your question.");
+                    addMessage("Sorry, there was an error processing your question.", 'bot');
+                } else {
+                    voiceStatus.textContent = "Assistant is responding...";
+                    speakResponse(data.response);
+                    
+                    // Add to main chat as a bot message with typewriter effect
+                    const messagesDiv = document.getElementById('chat-messages');
+                    const messageDiv = document.createElement('div');
+                    messageDiv.className = 'message bot-message';
+                    messageDiv.innerHTML = `
+                        <div class="message-content">
+                            <div class="response-header">
+                                <i class="fas fa-robot"></i>
+                                <span>BeyondSkool.AI Assistant</span>
+                            </div>
+                            <div class="response-text"></div>
+                        </div>
+                    `;
+                    messagesDiv.appendChild(messageDiv);
+                    
+                    const responseTextElement = messageDiv.querySelector('.response-text');
+                    typeWriter(responseTextElement, data.response);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                voiceStatus.textContent = "Connection error";
+                speakResponse("Sorry, there was a problem connecting to the server.");
+                addMessage("Sorry, there was a problem connecting to the server.", 'bot');
+            });
+        }
+        
+        // Speak the response
+        function speakResponse(text) {
+            // Clean the text for speech (remove markdown, etc.)
+            const cleanText = text.replace(/[#*_`\[\]]/g, '');
+            
+            if (speechSynthesis.speaking) {
+                speechSynthesis.cancel();
+            }
+            
+            const speech = new SpeechSynthesisUtterance();
+            speech.text = cleanText;
+            speech.volume = 1;
+            speech.rate = 0.9;
+            speech.pitch = 1;
+            speech.lang = 'en-US';
+            
+            speech.onstart = () => {
+                voiceStatus.textContent = "Assistant is speaking...";
+            };
+            
+            speech.onend = () => {
+                voiceStatus.textContent = "Ready for your next question";
+            };
+            
+            speechSynthesis.speak(speech);
+        }
+        
+        // Toggle voice recognition
+        function toggleVoiceRecognition() {
+            if (!recognition) {
+                initVoiceChat();
+                return;
+            }
+            
+            if (isListening) {
+                recognition.stop();
+            } else {
+                try {
+                    recognition.start();
+                } catch (e) {
+                    console.error("Recognition start error:", e);
+                    voiceStatus.textContent = "Error starting voice recognition";
+                    showVoiceError("Error starting voice recognition. Try again.");
+                }
+            }
+        }
+        
+        // Event Listeners
+        floatingVoiceBtn.addEventListener('click', () => {
+            voiceInterface.classList.add('active');
+            voiceInterfaceActive = true;
+            initVoiceChat();
+        });
+        
+        closeVoiceBtn.addEventListener('click', () => {
+            voiceInterface.classList.remove('active');
+            voiceInterfaceActive = false;
+            if (isListening) {
+                recognition.stop();
+            }
+            if (speechSynthesis.speaking) {
+                speechSynthesis.cancel();
+            }
+        });
+        
+        voiceBtn.addEventListener('click', toggleVoiceRecognition);
+        
+        // Close voice interface when clicking outside
+        document.addEventListener('click', (e) => {
+            if (voiceInterfaceActive && 
+                !voiceInterface.contains(e.target) && 
+                e.target !== floatingVoiceBtn) {
+                voiceInterface.classList.remove('active');
+                voiceInterfaceActive = false;
+                if (isListening) {
+                    recognition.stop();
+                }
+            }
+        });
+        
+        // Main Chat Functions
+        document.getElementById('message-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const userMessage = document.getElementById('user-message').value;
+            if (userMessage.trim() === '') return;
+            
+            addMessage(userMessage, 'user');
+            document.getElementById('user-message').value = '';
+            document.getElementById('user-message').disabled = true;
+            document.getElementById('send-button').disabled = true;
+            
+            const typingIndicator = addTypingIndicator();
+            
+            fetch('/chat', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: `message=${encodeURIComponent(userMessage)}`
+            })
+            .then(response => response.json())
+            .then(data => {
+                typingIndicator.remove();
+                
+                if (data.error) {
+                    addMessage("Sorry, an error occurred. Please try again.", 'bot', false);
+                } else {
+                    const messagesDiv = document.getElementById('chat-messages');
+                    const messageDiv = document.createElement('div');
+                    messageDiv.className = 'message bot-message';
+                    messageDiv.innerHTML = `
+                        <div class="message-content">
+                            <div class="response-header">
+                                <i class="fas fa-robot"></i>
+                                <span>BeyondSkool.AI Assistant</span>
+                            </div>
+                            <div class="response-text"></div>
+                        </div>
+                    `;
+                    messagesDiv.appendChild(messageDiv);
+                    
+                    const responseTextElement = messageDiv.querySelector('.response-text');
+                    typeWriter(responseTextElement, data.response);
+                }
+                
+                document.getElementById('user-message').disabled = false;
+                document.getElementById('send-button').disabled = false;
+                document.getElementById('user-message').focus();
+            })
+            .catch(error => {
+                typingIndicator.remove();
+                addMessage("Sorry, there was a problem connecting to the server.", 'bot', false);
+                document.getElementById('user-message').disabled = false;
+                document.getElementById('send-button').disabled = false;
+            });
+        });
+        
+        function typeWriter(element, text, speed = 20) {
+            let i = 0;
+            element.innerHTML = '';
+            const markdownEnabled = typeof marked !== 'undefined';
+            
+            function typing() {
+                if (i < text.length) {
+                    const currentText = element.innerHTML;
+                    const nextChar = text.charAt(i);
+                    
+                    if (nextChar === '\n') {
+                        element.innerHTML = currentText + '<br>';
+                    } else {
+                        element.innerHTML = currentText + nextChar;
+                    }
+                    
+                    i++;
+                    setTimeout(typing, speed);
+                    element.parentElement.parentElement.scrollTop = element.parentElement.parentElement.scrollHeight;
+                    
+                    if (i === text.length && markdownEnabled) {
+                        element.innerHTML = marked.parse(element.innerHTML);
+                    }
+                }
+            }
+            
+            typing();
+        }
+        
+        function addMessage(content, sender, useTypewriter = false) {
+            if (useTypewriter) return;
+            
+            const messagesDiv = document.getElementById('chat-messages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}-message`;
+            
+            if (sender === 'bot') {
+                messageDiv.innerHTML = `
+                    <div class="message-content">
+                        <div class="response-header">
+                            <i class="fas fa-robot"></i>
+                            <span>BeyondSkool.AI Assistant</span>
+                        </div>
+                        <div class="response-text">${content}</div>
+                    </div>
+                `;
+            } else {
+                messageDiv.innerHTML = `
+                    <div class="message-content">
+                        <div class="response-header">
+                            <i class="fas fa-user"></i>
+                            <span>You</span>
+                        </div>
+                        <div class="response-text">${content}</div>
+                    </div>
+                `;
+            }
+            
+            messagesDiv.appendChild(messageDiv);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+        
+        function addTypingIndicator() {
+            const messagesDiv = document.getElementById('chat-messages');
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'message bot-message typing';
+            typingDiv.innerHTML = `
+                <div class="message-content">
+                    <div class="response-header">
+                        <i class="fas fa-robot"></i>
+                        <span>BeyondSkool.AI Assistant</span>
+                    </div>
+                    <div class="typing-indicator">
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                    </div>
+                </div>
+            `;
+            messagesDiv.appendChild(typingDiv);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+            return typingDiv;
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('user-message').focus();
+        });
+    </script>
+</body>
+</html>

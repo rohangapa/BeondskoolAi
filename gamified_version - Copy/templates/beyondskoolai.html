@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BeyondSkool.AI - Educational Assistant</title>
+    <link rel="stylesheet" href="/static/style2.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* New Futuristic Button Styles */
+        .ai-portal-btn {
+            position: relative;
+            padding: 12px 24px;
+            margin-left: 20px;
+            background: linear-gradient(90deg, #00d2ff 0%, #3a7bd5 100%);
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            overflow: hidden;
+            transition: all 0.3s;
+            box-shadow: 0 0 15px rgba(0, 210, 255, 0.5);
+            z-index: 1;
+        }
+        
+        .ai-portal-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 25px rgba(0, 210, 255, 0.8);
+        }
+        
+        .ai-portal-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+            z-index: -1;
+        }
+        
+        .ai-portal-btn:hover::before {
+            left: 100%;
+        }
+        
+        .ai-portal-btn .icon {
+            margin-left: 8px;
+            transition: transform 0.3s;
+        }
+        
+        .ai-portal-btn:hover .icon {
+            transform: translateX(3px);
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .header-actions {
+            display: flex;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <h1 class="glow">BeyondSkool<span class="ai">.AI</span></h1>
+                <div class="header-actions">
+                  
+                    <div class="theme-toggle">
+                        <i class="fas fa-moon" id="theme-icon"></i>
+                    </div>
+                </div>
+            </div>
+            <p class="tagline">Your intelligent educational companion</p>
+        </header>
+        
+        <main>
+            <div class="hero">
+                <div class="hero-content">
+                    <h2>Ask Anything. <span class="highlight">Learn Everything.</span></h2>
+                    <p>Get instant, accurate answers to all your academic questions from our AI-powered educational assistant.</p>
+                    <div class="cta-container">
+                        <a href="/chat" class="cta-button">
+                            Start Chatting Now
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                        <div class="glowing-border"></div>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="circuit-board">
+                        <div class="ai-robot">
+                            <div class="head">
+                                <div class="eye left"></div>
+                                <div class="eye right"></div>
+                            </div>
+                            <div class="body">
+                                <div class="book"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h3>Comprehensive Knowledge</h3>
+                    <p>Covers all subjects from math to literature with depth and clarity.</p>
+                    <div class="feature-glow"></div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Instant Responses</h3>
+                    <p>Get answers in seconds, just like talking to a real tutor.</p>
+                    <div class="feature-glow"></div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                    <h3>Detailed Explanations</h3>
+                    <p>Not just answers - we explain concepts thoroughly.</p>
+                    <div class="feature-glow"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Theme toggle functionality
+        const themeToggle = document.querySelector('.theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        const body = document.body;
+        
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('light-mode');
+            if (body.classList.contains('light-mode')) {
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+            } else {
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+            }
+        });
+    </script>
+</body>
+</html>

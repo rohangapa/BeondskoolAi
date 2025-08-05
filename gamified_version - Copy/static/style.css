@@ -1,0 +1,404 @@
+:root {
+    --primary: #6e48aa;
+    --secondary: #9d50bb;
+    --accent: #4776e6;
+    --dark: #121212;
+    --darker: #0a0a0a;
+    --light: #e0e0e0;
+    --lighter: #f5f5f5;
+    --text: #ffffff;
+    --text-secondary: #b3b3b3;
+    --chat-bg: rgba(30, 30, 30, 0.7);
+    --message-bg: rgba(40, 40, 40, 0.8);
+    --user-message-bg: linear-gradient(135deg, var(--primary), var(--secondary));
+    --typing-speed: 0.05s; /* Controls typewriter speed */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--dark);
+    color: var(--text);
+    line-height: 1.6;
+    height: 100vh;
+}
+
+.chat-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header Styles */
+.chat-header {
+    text-align: center;
+    margin-bottom: 2rem;
+    padding: 1rem;
+    background: rgba(20, 20, 20, 0.8);
+    border-radius: 10px;
+    border: 1px solid rgba(110, 72, 170, 0.3);
+    box-shadow: 0 4px 20px rgba(110, 72, 170, 0.2);
+    height: 200px;
+}
+
+.glow {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--text);
+    text-shadow: 0 0 10px var(--primary), 0 0 20px var(--primary);
+    margin-bottom: 0.5rem;
+    letter-spacing: 1px;
+}
+
+.ai {
+    color: var(--accent);
+    text-shadow: 0 0 5px var(--accent);
+}
+
+.tagline {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    font-weight: 300;
+}
+
+/* Chat Interface */
+.chat-wrapper {
+    background: var(--chat-bg);
+    border-radius: 10px;
+    border: 1px solid rgba(110, 72, 170, 0.3);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 0 30px rgba(110, 72, 170, 0.2);
+    backdrop-filter: blur(5px);
+}
+
+.chat-messages {
+    flex: 1;
+    padding: 1.5rem;
+    overflow-y: auto;
+    background: 
+        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path fill="rgba(110, 72, 170, 0.03)" d="M0,0 L100,0 L100,100 L0,100 Z"/></svg>'),
+        linear-gradient(to bottom, rgba(18,18,18,0.9), rgba(10,10,10,0.95));
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.message {
+    max-width: 85%;
+    padding: 1.2rem;
+    border-radius: 15px;
+    position: relative;
+    animation: fadeIn 0.3s ease-out;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    line-height: 1.7;
+}
+
+.bot-message {
+    align-self: flex-start;
+    background: var(--message-bg);
+    border-bottom-left-radius: 5px;
+    border: 1px solid rgba(110, 72, 170, 0.2);
+    border-left: 4px solid var(--accent);
+}
+
+.user-message {
+    align-self: flex-end;
+    background: var(--user-message-bg);
+    color: white;
+    border-bottom-right-radius: 5px;
+    border-right: 4px solid var(--primary);
+}
+
+.message-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.response-header {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+}
+
+.bot-message .response-header {
+    color: var(--accent);
+    text-shadow: 0 0 5px rgba(71, 118, 230, 0.3);
+}
+
+.response-header i {
+    font-size: 1.1rem;
+}
+
+.response-text {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    overflow: hidden;
+}
+
+.response-text p {
+    margin-bottom: 0.8rem;
+}
+
+.response-text ul, .response-text ol {
+    margin-left: 1.8rem;
+    margin-bottom: 1rem;
+}
+
+.response-text li {
+    margin-bottom: 0.5rem;
+    position: relative;
+}
+
+.response-text li::before {
+    content: "•";
+    color: var(--accent);
+    position: absolute;
+    left: -1rem;
+}
+
+.response-text strong {
+    color: var(--accent);
+    font-weight: 500;
+}
+
+.response-text em {
+    color: var(--text-secondary);
+    font-style: italic;
+}
+
+.response-text code {
+    background: rgba(0, 0, 0, 0.4);
+    padding: 0.2rem 0.4rem;
+    border-radius: 4px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.9rem;
+    border: 1px solid rgba(110, 72, 170, 0.3);
+}
+
+.response-text pre {
+    background: rgba(0, 0, 0, 0.4);
+    padding: 0.8rem;
+    border-radius: 6px;
+    overflow-x: auto;
+    margin: 0.8rem 0;
+    border: 1px solid rgba(110, 72, 170, 0.3);
+}
+
+.response-text pre code {
+    background: transparent;
+    padding: 0;
+    border: none;
+}
+
+/* Typing Indicator and Effects */
+.typing {
+    background: var(--message-bg);
+}
+
+.typing-indicator {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 24px;
+}
+
+.dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--accent);
+    animation: bounce 1.4s infinite ease-in-out;
+    box-shadow: 0 0 5px var(--accent);
+}
+
+.dot:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.dot:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+.typewriter-cursor {
+    display: inline-block;
+    width: 2px;
+    height: 1.2em;
+    background: var(--accent);
+    margin-left: 2px;
+    animation: blink 1s infinite;
+    vertical-align: middle;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* Input Area */
+.chat-input {
+    padding: 1.2rem;
+    background: rgba(20, 20, 20, 0.9);
+    border-top: 1px solid rgba(110, 72, 170, 0.2);
+    backdrop-filter: blur(5px);
+}
+
+.chat-input form {
+    display: flex;
+    gap: 0.8rem;
+    align-items: center;
+}
+
+.chat-input input {
+    flex: 1;
+    padding: 0.9rem 1.5rem;
+    border-radius: 50px;
+    border: 1px solid rgba(110, 72, 170, 0.5);
+    background: rgba(30, 30, 30, 0.8);
+    color: var(--text);
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s;
+}
+
+.chat-input input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 15px rgba(110, 72, 170, 0.5);
+    background: rgba(40, 40, 40, 0.9);
+}
+
+.chat-input button {
+    padding: 0 1.8rem;
+    height: 46px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 10px rgba(110, 72, 170, 0.4);
+}
+
+.chat-input button i {
+    font-size: 1.2rem;
+}
+
+.chat-input button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(110, 72, 170, 0.6);
+}
+
+.input-hint {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    text-align: center;
+    margin-top: 0.5rem;
+    opacity: 0.7;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes bounce {
+    0%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes typewriter {
+    from { width: 0 }
+    to { width: 100% }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(30, 30, 30, 0.5);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 4px;
+    border: 1px solid rgba(110, 72, 170, 0.3);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--secondary);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .chat-container {
+        padding: 1rem;
+    }
+    
+    .glow {
+        font-size: 2.2rem;
+    }
+    
+    .chat-header {
+        padding: 0.8rem;
+        margin-bottom: 1rem;
+    }
+    
+    .message {
+        max-width: 92%;
+        padding: 1rem;
+    }
+    
+    .chat-input {
+        padding: 1rem;
+    }
+    
+    .chat-input input {
+        padding: 0.8rem 1.2rem;
+    }
+    
+    .chat-input button {
+        padding: 0 1.2rem;
+        height: 42px;
+    }
+    
+    .response-text {
+        font-size: 1rem;
+    }
+}

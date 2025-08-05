@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Grade Concepts</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/iconify-icon@1.0.7/dist/iconify-icon.min.js"></script>
+   <style>
+        /* New Futuristic Button Styles */
+        .ai-portal-btn {
+            position: relative;
+            padding: 12px 24px;
+            margin-left: 20px;
+            background: linear-gradient(90deg, #00d2ff 0%, #3a7bd5 100%);
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            overflow: hidden;
+            transition: all 0.3s;
+            box-shadow: 0 0 15px rgba(0, 210, 255, 0.5);
+            z-index: 1;
+        }
+        
+        .ai-portal-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 25px rgba(0, 210, 255, 0.8);
+        }
+        
+        .ai-portal-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+            z-index: -1;
+        }
+        
+        .ai-portal-btn:hover::before {
+            left: 100%;
+        }
+        
+        .ai-portal-btn .icon {
+            margin-left: 8px;
+            transition: transform 0.3s;
+        }
+        
+        .ai-portal-btn:hover .icon {
+            transform: translateX(3px);
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .header-actions {
+            display: flex;
+            align-items: center;
+        }
+    </style>
+</head>
+<body class="dark:bg-gradient-to-br dark:from-gray-900 dark:via-purple-900 dark:to-gray-800 bg-gradient-to-r from-blue-50 via-purple-50 to-pink-50 min-h-screen font-['Inter'] transition-colors duration-300">
+   
+  <div class="max-w-7xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
+    
+    <!-- Theme Toggle -->
+    <div class="flex justify-end mb-2">
+      <a href="/beyondskoolai" class="ai-portal-btn">
+                        AI Portal <i class="fas fa-robot icon"></i>
+                    </a>
+      <button id="theme-toggle" class="p-2 rounded-full dark:bg-gray-700 bg-gray-200 shadow-md">
+        <iconify-icon id="theme-icon" icon="heroicons:sun-20-solid" class="text-xl dark:text-yellow-300 text-gray-700"></iconify-icon>
+      </button>
+    </div>
+
+    <!-- Header -->
+    <div class="text-center mb-12 animate__animated animate__fadeIn">
+      <h1 class="text-4xl md:text-5xl font-bold dark:text-white text-gray-800 mb-4">
+        <span class="bg-gradient-to-r dark:from-purple-400 dark:to-pink-400 from-blue-600 to-pink-600 bg-clip-text text-transparent">Grade-wise Math Concepts</span>
+      </h1>
+      <p class="text-lg dark:text-gray-300 text-gray-600 max-w-2xl mx-auto">
+        Select your grade to explore mathematical concepts tailored to your level
+      </p>
+    </div>
+
+    <!-- Grade Cards Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 animate__animated animate__fadeInUp">
+      {% for grade, concepts in grade_concepts_map.items() %}
+        <a href="{{ url_for('grade_detail', grade_number=grade) }}" class="group">
+          <div class="relative h-full dark:bg-gray-800/80 bg-white rounded-2xl shadow-xl overflow-hidden border dark:border-gray-700 border-gray-200 transition-all duration-300 hover:shadow-2xl hover:-translate-y-2">
+            
+            <!-- Card Glow Effect -->
+            <div class="absolute inset-0 bg-gradient-to-br dark:from-purple-900/20 dark:to-pink-900/20 from-blue-100/30 to-pink-100/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            
+            <div class="p-6 relative z-10">
+              <!-- Grade Badge -->
+              <div class="flex items-center mb-4">
+                <div class="w-10 h-10 rounded-full dark:bg-purple-900/50 bg-blue-100 flex items-center justify-center mr-3">
+                  <iconify-icon icon="fluent:math-formula-16-filled" class="text-xl dark:text-purple-300 text-blue-600"></iconify-icon>
+                </div>
+                <h2 class="text-xl font-semibold dark:text-purple-300 text-blue-700">Grade {{ grade }}</h2>
+              </div>
+              
+              <!-- Concept Count -->
+              <div class="flex items-center text-sm dark:text-gray-400 text-gray-500 mb-3">
+                <iconify-icon icon="heroicons:academic-cap-20-solid" class="mr-1"></iconify-icon>
+                {{ concepts|length }} key concepts
+              </div>
+              
+              <!-- Preview Concepts -->
+              <div class="space-y-2">
+                {% for concept in concepts[:3] %}
+                  <div class="flex items-center">
+                    <iconify-icon icon="heroicons:check-circle-20-solid" class="text-sm dark:text-green-400 text-green-600 mr-2"></iconify-icon>
+                    <span class="text-sm dark:text-gray-300 text-gray-600 truncate">{{ concept }}</span>
+                  </div>
+                {% endfor %}
+                {% if concepts|length > 3 %}
+                  <div class="text-xs dark:text-gray-500 text-gray-400 mt-1">+{{ concepts|length - 3 }} more...</div>
+                {% endif %}
+              </div>
+              
+              <!-- Explore Button -->
+              <div class="mt-5 pt-4 border-t dark:border-gray-700 border-gray-200">
+                <div class="inline-flex items-center text-sm font-medium dark:text-purple-300 text-blue-600 group-hover:underline">
+                  Explore concepts
+                  <iconify-icon icon="heroicons:arrow-right-20-solid" class="ml-1 transition-transform duration-300 group-hover:translate-x-1"></iconify-icon>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Decorative Corner -->
+            <div class="absolute top-0 right-0 w-16 h-16 overflow-hidden">
+              <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br dark:from-purple-500/20 from-blue-300/30 rounded-full transform translate-x-8 -translate-y-8"></div>
+            </div>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+
+    <!-- Footer -->
+    <div class="mt-16 text-center animate__animated animate__fadeIn">
+      <p class="text-sm dark:text-gray-400 text-gray-500">
+        Need help selecting the right grade? <a href="#" class="dark:text-purple-300 text-blue-600 hover:underline">Contact us</a>
+      </p>
+    </div>
+  </div>
+
+  <script>
+    // Theme toggle functionality
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeIcon = document.getElementById('theme-icon');
+    
+    themeToggle.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      
+      if (document.documentElement.classList.contains('dark')) {
+        themeIcon.setAttribute('icon', 'heroicons:moon-20-solid');
+      } else {
+        themeIcon.setAttribute('icon', 'heroicons:sun-20-solid');
+      }
+      
+      // Save preference to localStorage
+      const isDark = document.documentElement.classList.contains('dark');
+      localStorage.setItem('darkMode', isDark);
+    });
+
+    // Check for saved theme preference
+    if (localStorage.getItem('darkMode') === 'true') {
+      document.documentElement.classList.add('dark');
+      themeIcon.setAttribute('icon', 'heroicons:moon-20-solid');
+    }
+  </script>
+</body>
+</html>

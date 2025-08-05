@@ -1,0 +1,329 @@
+[
+   {
+    "type": "Numerical Ability",
+    "level": 1,
+    "question": "What is 25% of 200?",
+    "options": ["25", "50", "75", "100"],
+    "answer": "50"
+  },
+  {
+    "type": "Numerical Ability",
+    "level": 1,
+    "question": "Simplify: 15 + 6 ÷ 3",
+    "options": ["7", "17", "21", "13"],
+    "answer": "17"
+  },
+  {
+    "type": "Logical Reasoning",
+    "level": 1,
+    "question": "Find the next number in series: 2, 4, 6, 8, ?",
+    "options": ["9", "10", "11", "12"],
+    "answer": "10"
+  },
+  {
+    "type": "Logical Reasoning",
+    "level": 1,
+    "question": "John is the brother of Lisa. Lisa is the daughter of Sarah. How is John related to Sarah?",
+    "options": ["Son", "Brother", "Uncle", "Father"],
+    "answer": "Son"
+  },
+  {
+    "type": "Verbal Reasoning",
+    "level": 1,
+    "question": "All apples are fruits. All fruits are healthy. Conclusion: All apples are healthy?",
+    "options": ["Yes", "No", "Can't Say", "None"],
+    "answer": "Yes"
+  },
+  {
+    "type": "Verbal Reasoning",
+    "level": 1,
+    "question": "Choose the word most similar to: Happy",
+    "options": ["Sad", "Joyful", "Angry", "Mad"],
+    "answer": "Joyful"
+  },
+  {
+    "type": "Data Interpretation",
+    "level": 1,
+    "question": "A car travels 60 km in 1 hour. How far will it go in 3 hours?",
+    "options": ["120 km", "180 km", "200 km", "150 km"],
+    "answer": "180 km"
+  },
+  {
+    "type": "Data Interpretation",
+    "level": 1,
+    "question": "If a student scored 60 out of 100, what is the percentage?",
+    "options": ["60%", "65%", "70%", "55%"],
+    "answer": "60%"
+  },
+  {
+    "type": "Abstract Reasoning",
+    "level": 1,
+    "question": "Which figure comes next in the pattern: ● ▲ ● ▲ ?",
+    "options": ["▲", "●", "■", "◆"],
+    "answer": "●"
+  },
+  {
+    "type": "Abstract Reasoning",
+    "level": 1,
+    "question": "Which image is a mirror image of 'b'?",
+    "options": [
+    { "text": "d",  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Latin_small_letter_d.svg/200px-Latin_small_letter_d.svg.png"
+     },
+    { "text": "p", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Latin_small_letter_p.svg/200px-Latin_small_letter_p.svg.png"
+   },
+    { "text": "q", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Latin_small_letter_q.svg/200px-Latin_small_letter_q.svg.png"
+   },
+    { "text": "b", "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Latin_small_letter_b.svg/200px-Latin_small_letter_b.svg.png"
+   }
+  ],
+    "answer": "d"
+  },
+  {
+    "type": "Quantitative Aptitude",
+    "level": 1,
+    "question": "A train moves at 60 km/h. How far in 2 hours?",
+    "options": ["120", "100", "110", "90"],
+    "answer": "120"
+  },
+  {
+    "type": "Quantitative Aptitude",
+    "level": 1,
+    "question": "A man bought a pen for ₹50 and sold it for ₹60. Find the profit.",
+    "options": ["₹10", "₹5", "₹15", "₹20"],
+    "answer": "₹10"
+  },
+  {
+    "type": "Algebra & Geometry",
+    "level": 1,
+    "question": "What is the value of x if x + 5 = 10?",
+    "options": ["10", "5", "15", "0"],
+    "answer": "5"
+  },
+  {
+    "type": "Algebra & Geometry",
+    "level": 1,
+    "question": "Triangle has how many sides?",
+    "options": ["2", "3", "4", "5"],
+    "answer": "3"
+  },
+  {
+    "type": "Numerical Ability",
+    "level": 1,
+    "question": "Which is the smallest number: 0.5, 0.05, 0.005, 5?",
+    "options": ["0.5", "0.05", "0.005", "5"],
+    "answer": "0.005"
+  },
+  {
+    "type": "Logical Reasoning",
+    "level": 1,
+    "question": "Which does not belong in the series: 3, 6, 9, 12, 15, 20?",
+    "options": ["9", "15", "20", "6"],
+    "answer": "20"
+  },
+  {
+    "type": "Verbal Reasoning",
+    "level": 1,
+    "question": "Opposite of 'Cold' is?",
+    "options": ["Hot", "Cool", "Freezing", "Snow"],
+    "answer": "Hot"
+  },
+  {
+    "type": "Abstract Reasoning",
+    "level": 1,
+    "question": "Find the odd one out: ○, ◯, ●, ▲",
+    "options": ["○", "◯", "●", "▲"],
+    "answer": "▲"
+  },
+  {
+    "type": "Quantitative Aptitude",
+    "level": 1,
+    "question": "If a bottle costs ₹40 and a cap costs ₹10, total cost?",
+    "options": ["₹40", "₹50", "₹60", "₹70"],
+    "answer": "₹50"
+  },
+  {
+    "type": "Algebra & Geometry",
+    "level": 1,
+    "question": "What is the area of a square with side 4cm?",
+    "options": ["16", "8", "12", "24"],
+    "answer": "16"
+  },
+
+  
+  {
+    "type": "Numerical Ability",
+    "level": 2,
+    "question": "What is 12.5% of 80?",
+    "options": ["10", "12", "15", "20"],
+    "answer": "10"
+  },
+  {
+    "type": "Logical Reasoning",
+    "level": 2,
+    "question": "What comes next: 1, 4, 9, 16, ?",
+    "options": ["20", "25", "30", "36"],
+    "answer": "25"
+  },
+  {
+    "type": "Verbal Reasoning",
+    "level": 2,
+    "question": "Choose the most opposite word for 'Victory'",
+    "options": ["Defeat", "Win", "Celebrate", "Battle"],
+    "answer": "Defeat"
+  },
+  {
+    "type": "Data Interpretation",
+    "level": 2,
+    "question": "If 5 books cost ₹150, how much does 1 book cost?",
+    "options": ["₹30", "₹25", "₹35", "₹40"],
+    "answer": "₹30"
+  },
+  {
+    "type": "Abstract Reasoning",
+    "level": 2,
+    "question": "Which shape fits in a sequence: ▲, ■, ●, ▲, ■, ?",
+    "options": ["●", "▲", "■", "◆"],
+    "answer": "●"
+  },
+  {
+    "type": "Quantitative Aptitude",
+    "level": 2,
+    "question": "If train A is 300m and runs at 60 km/h, how long to cross a platform of 200m?",
+    "options": ["30s", "20s", "25s", "35s"],
+    "answer": "30s"
+  },
+  {
+    "type": "Algebra & Geometry",
+    "level": 2,
+    "question": "If x = 3, what is the value of x² + 2x?",
+    "options": ["9", "11", "15", "21"],
+    "answer": "15"
+  },
+  {
+    "type": "Numerical Ability",
+    "level": 2,
+    "question": "What is the LCM of 4 and 6?",
+    "options": ["12", "6", "24", "18"],
+    "answer": "12"
+  },
+  {
+    "type": "Logical Reasoning",
+    "level": 2,
+    "question": "If all cats are animals and some animals are dogs, are some cats dogs?",
+    "options": ["Yes", "No", "Can't Say", "Always"],
+    "answer": "Can't Say"
+  },
+  {
+    "type": "Verbal Reasoning",
+    "level": 2,
+    "question": "Choose the best fit: Book is to Reading as Knife is to ___",
+    "options": ["Cutting", "Writing", "Cooking", "Drawing"],
+    "answer": "Cutting"
+  },
+  {
+    "type": "Data Interpretation",
+    "level": 2,
+    "question": "A bar graph shows sales of Jan = ₹5000, Feb = ₹7000. What's the % increase?",
+    "options": ["40%", "30%", "35%", "50%"],
+    "answer": "40%"
+  },
+  {
+    "type": "Abstract Reasoning",
+    "level": 2,
+    "question": "Find the missing shape: ▲, ●, ?, ■",
+    "options": ["▲", "●", "■", "◆"],
+    "answer": "◆"
+  },
+  {
+    "type": "Quantitative Aptitude",
+    "level": 2,
+    "question": "A man walks 20km in 4 hours. Speed?",
+    "options": ["5km/h", "6km/h", "4km/h", "3km/h"],
+    "answer": "5km/h"
+  },
+  {
+    "type": "Algebra & Geometry",
+    "level": 2,
+    "question": "Find perimeter of rectangle 5cm × 3cm",
+    "options": ["15", "16", "18", "20"],
+    "answer": "16"
+  },
+  {
+    "type": "Verbal Reasoning",
+    "level": 2,
+    "question": "Identify the odd one out: Tiger, Lion, Dog, Elephant",
+    "options": ["Tiger", "Dog", "Elephant", "Lion"],
+    "answer": "Dog"
+  },
+
+  {
+    "type": "Numerical Ability",
+    "level": 3,
+    "question": "Solve: (12 × 3) + (15 ÷ 3)",
+    "options": ["39", "45", "51", "48"],
+    "answer": "51"
+  },
+  {
+    "type": "Logical Reasoning",
+    "level": 3,
+    "question": "Complete series: 5, 11, 23, 47, ?",
+    "options": ["95", "99", "96", "94"],
+    "answer": "95"
+  },
+  {
+    "type": "Verbal Reasoning",
+    "level": 3,
+    "question": "If all roses are flowers and some flowers fade quickly, do some roses fade quickly?",
+    "options": ["Yes", "No", "Can't Say", "Always"],
+    "answer": "Can't Say"
+  },
+  {
+    "type": "Data Interpretation",
+    "level": 3,
+    "question": "In a pie chart, Math = 30°, English = 60°, Science = 90°. Which is biggest?",
+    "options": ["Science", "Math", "English", "Equal"],
+    "answer": "Science"
+  },
+  {
+    "type": "Abstract Reasoning",
+    "level": 3,
+    "question": "Find the shape that completes: ▲, ●, ■, ▲, ●, ?, ▲",
+    "options": ["■", "●", "◆", "○"],
+    "answer": "■"
+  },
+  {
+    "type": "Quantitative Aptitude",
+    "level": 3,
+    "question": "A tap fills a tank in 6 hours. Another empties in 8 hours. Together in?",
+    "options": ["24 hr", "20 hr", "48 hr", "15 hr"],
+    "answer": "24 hr"
+  },
+  {
+    "type": "Algebra & Geometry",
+    "level": 3,
+    "question": "Find x if 2x² - 3x - 5 = 0",
+    "options": ["2.5", "1.5", "No solution", "Solve using formula"],
+    "answer": "Solve using formula"
+  },
+  {
+    "type": "Logical Reasoning",
+    "level": 3,
+    "question": "Which word doesn’t belong: Apple, Banana, Carrot, Mango",
+    "options": ["Apple", "Banana", "Carrot", "Mango"],
+    "answer": "Carrot"
+  },
+  {
+    "type": "Algebra & Geometry",
+    "level": 3,
+    "question": "Area of circle (r=7):",
+    "options": ["154", "147", "144", "159"],
+    "answer": "154"
+  },
+  {
+    "type": "Numerical Ability",
+    "level": 3,
+    "question": "Evaluate: 100 ÷ (5 × 2)",
+    "options": ["10", "20", "5", "25"],
+    "answer": "10"
+  }
+]

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assessment Test</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* New Futuristic Button Styles */
+        .ai-portal-btn {
+            position: relative;
+            padding: 12px 24px;
+            margin-left: 20px;
+            background: linear-gradient(90deg, #00d2ff 0%, #3a7bd5 100%);
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            overflow: hidden;
+            transition: all 0.3s;
+            box-shadow: 0 0 15px rgba(0, 210, 255, 0.5);
+            z-index: 1;
+        }
+        
+        .ai-portal-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 25px rgba(0, 210, 255, 0.8);
+        }
+        
+        .ai-portal-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+            z-index: -1;
+        }
+        
+        .ai-portal-btn:hover::before {
+            left: 100%;
+        }
+        
+        .ai-portal-btn .icon {
+            margin-left: 8px;
+            transition: transform 0.3s;
+        }
+        
+        .ai-portal-btn:hover .icon {
+            transform: translateX(3px);
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .header-actions {
+            display: flex;
+            align-items: center;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+ <!-- Header -->
+<header class="flex justify-between items-center py-6 px-10 bg-white bg-opacity-80 backdrop-blur shadow-md sticky top-0 z-50">
+  <!-- Logo Block -->
+   <a href="/">
+  <div class="text-left">
+    <div class="text-3xl font-bold leading-tight">
+      <span style="color: #3b3d98; font-weight: 800;">B<span style="display:inline-block;transform:rotate(180deg);">e</span>yond</span><span style="color: #f36a1e;">Skool</span>
+    </div>
+    <p class="text-sm text-gray-700 font-medium -mt-1">The Upskilling Academy</p>
+  </div>
+  </a>
+
+  <!-- Desktop Nav Links -->
+  <nav class="hidden sm:flex space-x-6 text-gray-700 font-medium">
+    <a href="/carrer-guidance" class="hover:text-orange-500">Career Guidance</a>
+    <a href="/student-profile" class="hover:text-orange-500">Assessments</a>
+    <a href="/mentorship" class="hover:text-orange-500">Mentorship</a>
+    <a href="/about" class="hover:text-orange-500">About Us</a>
+    <a href="/contact-page" class="hover:text-orange-500">Contact</a>
+    <a href="/loginpage" class="hover:text-orange-500">LogIn</a>
+      <a href="/beyondskoolai" class="ai-portal-btn">
+                        AI Portal <i class="fas fa-robot icon"></i>
+                    </a>
+    
+    {% if student %}
+      <a href="/profile?email={{ student.email }}" class="flex items-center space-x-2 hover:text-orange-500">
+        <div class="w-8 h-8 bg-blue-700 text-white rounded-full flex items-center justify-center text-sm font-bold">
+          {{ student.fullName[0]|upper }}
+        </div>
+        <span>{{ student.fullName }}</span>
+      </a>
+    {% endif %}
+  </nav>
+
+  <!-- Register / Login Button -->
+  <a href="/student-profile" class="bg-orange-500 text-white px-5 py-2 rounded-md font-bold hover:bg-orange-600 transition transform hover:scale-105 hidden sm:inline-block">
+    Register Now
+  </a>
+
+  <!-- Mobile Toggle Button -->
+  <button id="menu-toggle" class="sm:hidden text-gray-600 hover:text-orange-500 focus:outline-none ml-4">
+    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+    </svg>
+  </button>
+</header>
+
+<!-- Mobile Menu -->
+<div id="mobile-menu" class="hidden sm:hidden px-6 py-4 bg-white bg-opacity-90 backdrop-blur-md space-y-3 shadow-md z-40">
+  <a href="/career-guidance" class="block text-gray-800 hover:text-orange-500 font-medium">Career Guidance</a>
+  <a href="/assessment-test" class="block text-gray-800 hover:text-orange-500 font-medium">Assessments</a>
+  <a href="/mentorship" class="block text-gray-800 hover:text-orange-500 font-medium">Mentorship</a>
+  <a href="/about" class="block text-gray-800 hover:text-orange-500 font-medium">About Us</a>
+  <a href="/contact" class="block text-gray-800 hover:text-orange-500 font-medium">Contact</a>
+  <a href="/beyondskoolai" class="block text-gray-800 hover:text-orange-500 font-medium">BeyondSkool.ai</a>
+  <a href="/student-profile" class="block text-white bg-orange-500 hover:bg-orange-600 text-center py-2 rounded-md font-bold">Register Now</a>
+  {% if student %}
+    <a href="/profile?email={{ student.email }}" class="flex items-center space-x-2 text-blue-700">
+      <div class="w-8 h-8 bg-blue-700 rounded-full flex items-center justify-center text-white text-sm font-bold">
+        {{ student.fullName[0]|upper }}
+      </div>
+      <span>{{ student.fullName }}</span>
+    </a>
+  {% endif %}
+  
+</div>
+
+<!-- Mobile Toggle Script -->
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const toggleBtn = document.getElementById("menu-toggle");
+    const menu = document.getElementById("mobile-menu");
+    if (toggleBtn && menu) {
+      toggleBtn.addEventListener("click", () => {
+        menu.classList.toggle("hidden");
+      });
+    }
+  });
+</script>
+
+</body>
+</html>

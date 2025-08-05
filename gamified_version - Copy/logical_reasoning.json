@@ -1,0 +1,459 @@
+[
+ {
+    "id": 1,
+    "logical_level": 1,
+    "category": "Logical Reasoning",
+    "type": "mcq",
+    "question": "What comes next in the series: 2, 4, 6, 8, ?",
+    "options": ["9", "10", "11", "12"],
+    "answer": "10"
+  },
+  {
+    "id": 2,
+    "logical_level": 1,
+    "category": "Logical Reasoning",
+    "type": "mcq",
+    "question": "Find the odd one out: Apple, Banana, Carrot, Mango",
+    "options": ["Apple", "Banana", "Carrot", "Mango"],
+    "answer": "Carrot"
+  },
+  {
+    "id": 3,
+    "logical_level": 1,
+    "category": "Logical Reasoning",
+    "type": "mcq",
+    "question": "Which number is the smallest: 19, 29, 9, 91?",
+    "options": ["19", "29", "9", "91"],
+    "answer": "9"
+  },
+  {
+    "id": 4,
+    "logical_level": 1,
+    "category": "Logical Reasoning",
+    "type": "mcq",
+    "question": "What comes next: A, C, E, G, ?",
+    "options": ["H", "I", "J", "K"],
+    "answer": "I"
+  },
+  {
+    "id": 5,
+    "logical_level": 1,
+    "category": "Logical Reasoning",
+    "type": "mcq",
+    "question": "What comes next: 5, 10, 15, 20, ?",
+    "options": ["22", "25", "28", "30"],
+    "answer": "25"
+  },
+  {
+    "id": 6,
+    "logical_level": 1,
+    "category": "Logical Reasoning",
+    "type": "mcq",
+    "question": "Odd one out: Table, Chair, Sofa, Blanket",
+    "options": ["Table", "Chair", "Sofa", "Blanket"],
+    "answer": "Blanket"
+  },
+  {
+    "id": 7,
+    "logical_level": 1,
+    "category": "Logical Reasoning",
+    "type": "mcq",
+    "question": "Next in series: 1, 3, 6, 10, ?",
+    "options": ["12", "14", "15", "18"],
+    "answer": "15"
+  },
+  {
+    "id": 8,
+    "logical_level": 1,
+    "category": "Logical Reasoning",
+    "type": "mcq",
+    "question": "Rearrange the letters 'RAPET' to form a:",
+    "options": ["Tool", "Animal", "Fruit", "City"],
+    "answer": "Tool"
+  },
+  {
+    "id": 9,
+    "logical_level": 1,
+    "category": "Logical Reasoning",
+    "type": "mcq",
+    "question": "Which shape has no corners?",
+    "options": ["Triangle", "Rectangle", "Circle", "Hexagon"],
+    "answer": "Circle"
+  },
+  {
+    "id": 10,
+    "logical_level": 1,
+    "category": "Logical Reasoning",
+    "type": "mcq",
+    "question": "If A = 1, B = 2, then E = ?",
+    "options": ["3", "4", "5", "6"],
+    "answer": "5"
+  },
+  {
+    "id": 11,
+    "logical_level": 1,
+    "category": "Logical Reasoning",
+    "type": "mcq",
+    "question": "Next number: 2, 3, 5, 8, ?",
+    "options": ["11", "12", "13", "14"],
+    "answer": "13"
+  },
+  {
+    "id": 12,
+    "logical_level": 1,
+    "category": "Logical Reasoning",
+    "type": "mcq",
+    "question": "Find the odd one: Rose, Lily, Lotus, Mango",
+    "options": ["Rose", "Lily", "Lotus", "Mango"],
+    "answer": "Mango"
+  },
+  {
+    "id": 13,
+    "logical_level": 1,
+    "category": "Logical Reasoning",
+    "type": "mcq",
+    "question": "What is the next odd number after 15?",
+    "options": ["16", "17", "18", "19"],
+    "answer": "17"
+  },
+  {
+    "id": 14,
+    "logical_level": 1,
+    "category": "Logical Reasoning",
+    "type": "mcq",
+    "question": "Which one is not a vehicle: Car, Bus, Bike, Plate",
+    "options": ["Car", "Bus", "Bike", "Plate"],
+    "answer": "Plate"
+  },
+  {
+    "id": 15,
+    "logical_level": 1,
+    "category": "Logical Reasoning",
+    "type": "mcq",
+    "question": "Which is different: January, March, July, Friday",
+    "options": ["January", "March", "July", "Friday"],
+    "answer": "Friday"
+  },
+  {
+    "id": 16,
+    "logical_level": 1,
+    "category": "Logical Reasoning",
+    "type": "mcq",
+    "question": "Which is the even number: 3, 7, 9, 8",
+    "options": ["3", "7", "9", "8"],
+    "answer": "8"
+  },
+  {
+    "id": 17,
+    "logical_level": 1,
+    "category": "Logical Reasoning",
+    "type": "mcq",
+    "question": "Which comes first in dictionary: Cat, Car, Cup, Cap",
+    "options": ["Cat", "Car", "Cup", "Cap"],
+    "answer": "Cap"
+  },
+  {
+    "id": 18,
+    "logical_level": 1,
+    "category": "Logical Reasoning",
+    "type": "mcq",
+    "question": "Which does not belong: Bat, Ball, Wicket, Spoon",
+    "options": ["Bat", "Ball", "Wicket", "Spoon"],
+    "answer": "Spoon"
+  },
+  {
+    "id": 19,
+    "logical_level": 1,
+    "category": "Logical Reasoning",
+    "type": "mcq",
+    "question": "If red = apple, yellow = banana, what is green = ?",
+    "options": ["Apple", "Banana", "Grapes", "Mango"],
+    "answer": "Grapes"
+  },
+  {
+    "id": 20,
+    "logical_level": 1,
+    "category": "Logical Reasoning",
+    "type": "mcq",
+    "question": "2 + 2 × 2 = ?",
+    "options": ["6", "8", "4", "12"],
+    "answer": "6"
+  },
+  {
+    "id": 21,
+    "logical_level": 1,
+    "category": "Logical Reasoning",
+    "type": "mcq",
+    "question": "Which letter comes after F?",
+    "options": ["G", "E", "H", "F"],
+    "answer": "G"
+  },
+  {
+    "id": 22,
+    "logical_level": 1,
+    "category": "Logical Reasoning",
+    "type": "mcq",
+    "question": "Odd one out: One, Two, Three, Cat",
+    "options": ["One", "Two", "Three", "Cat"],
+    "answer": "Cat"
+  },
+  {
+    "id": 23,
+    "logical_level": 1,
+    "category": "Logical Reasoning",
+    "type": "mcq",
+    "question": "Which shape has 3 sides?",
+    "options": ["Circle", "Square", "Triangle", "Hexagon"],
+    "answer": "Triangle"
+  },
+  {
+    "id": 24,
+    "logical_level": 1,
+    "category": "Logical Reasoning",
+    "type": "mcq",
+    "question": "What comes next: Z, Y, X, W, ?",
+    "options": ["U", "V", "T", "Q"],
+    "answer": "V"
+  },
+  {
+    "id": 25,
+    "logical_level": 1,
+    "category": "Logical Reasoning",
+    "type": "mcq",
+    "question": "Which word rhymes with 'hat'?",
+    "options": ["Hit", "Hot", "Mat", "Hug"],
+    "answer": "Mat"
+  },
+  
+  {
+    "id": 26,
+    "logical_level": 2,
+    "category": "Logical Reasoning",
+    "type": "mcq",
+    "question": "Find the missing number: 2, 6, 12, 20, ?",
+    "options": ["30", "28", "26", "24"],
+    "answer": "30"
+  },
+  {
+    "id": 27,
+    "logical_level": 2,
+    "category": "Logical Reasoning",
+    "type": "mcq",
+    "question": "Which word does not belong: Inch, Kilogram, Centimeter, Meter",
+    "options": ["Inch", "Kilogram", "Centimeter", "Meter"],
+    "answer": "Kilogram"
+  },
+  {
+    "id": 28,
+    "logical_level": 2,
+    "category": "Logical Reasoning",
+    "type": "mcq",
+    "question": "In a certain code, BEAR is written as YVZI. How is LION written?",
+    "options": ["OLKM", "ORLM", "OLRM", "OIRM"],
+    "answer": "OLRM"
+  },
+  {
+    "id": 29,
+    "logical_level": 2,
+    "category": "Logical Reasoning",
+    "type": "mcq",
+    "question": "Complete the series: AZ, BY, CX, ?",
+    "options": ["DW", "DU", "EV", "DZ"],
+    "answer": "DW"
+  },
+  {
+    "id": 30,
+    "logical_level": 2,
+    "category": "Logical Reasoning",
+    "type": "mcq",
+    "question": "If 9 + 3 = 27, 8 + 2 = 20, then 7 + 1 = ?",
+    "options": ["14", "16", "12", "10"],
+    "answer": "16"
+  },
+  {
+    "id": 31,
+    "logical_level": 2,
+    "category": "Logical Reasoning",
+    "type": "mcq",
+    "question": "Ravi is taller than Rahul but shorter than Mohan. Who is the shortest?",
+    "options": ["Ravi", "Rahul", "Mohan", "Can't be determined"],
+    "answer": "Rahul"
+  },
+  {
+    "id": 32,
+    "logical_level": 2,
+    "category": "Logical Reasoning",
+    "type": "mcq",
+    "question": "Which number is missing: 121, 144, ?, 196, 225",
+    "options": ["155", "169", "188", "176"],
+    "answer": "169"
+  },
+  {
+    "id": 33,
+    "logical_level": 2,
+    "category": "Logical Reasoning",
+    "type": "mcq",
+    "question": "If DAY is coded as EBZ, then NIGHT is coded as?",
+    "options": ["OHFIS", "OHFGS", "OHFHS", "OHFGT"],
+    "answer": "OHFHS"
+  },
+  {
+    "id": 34,
+    "logical_level": 2,
+    "category": "Logical Reasoning",
+    "type": "mcq",
+    "question": "Complete the series: 3, 5, 9, 17, ?",
+    "options": ["31", "30", "25", "29"],
+    "answer": "33"
+  },
+  {
+    "id": 35,
+    "logical_level": 2,
+    "category": "Logical Reasoning",
+    "type": "mcq",
+    "question": "Which number replaces the question mark: 3, 6, 18, 72, ?",
+    "options": ["360", "216", "288", "144"],
+    "answer": "360"
+  },
+  {
+    "id": 36,
+    "logical_level": 2,
+    "category": "Logical Reasoning",
+    "type": "mcq",
+    "question": "CUP : LIP :: BIRD : ?",
+    "options": ["Grass", "Beak", "Bush", "Nest"],
+    "answer": "Beak"
+  },
+  {
+    "id": 37,
+    "logical_level": 2,
+    "category": "Logical Reasoning",
+    "type": "mcq",
+    "question": "Which of the following does not belong in the group?",
+    "options": ["2", "3", "5", "9"],
+    "answer": "9"
+  },
+  {
+    "id": 38,
+    "logical_level": 2,
+    "category": "Logical Reasoning",
+    "type": "mcq",
+    "question": "What will come next in the series: 8, 16, 32, 64, ?",
+    "options": ["96", "120", "128", "144"],
+    "answer": "128"
+  },
+  {
+    "id": 39,
+    "logical_level": 2,
+    "category": "Logical Reasoning",
+    "type": "mcq",
+    "question": "Find the odd one out: Cow, Goat, Tiger, Sheep",
+    "options": ["Goat", "Sheep", "Cow", "Tiger"],
+    "answer": "Tiger"
+  },
+  {
+    "id": 40,
+    "logical_level": 2,
+    "category": "Logical Reasoning",
+    "type": "mcq",
+    "question": "Which direction is opposite to North-East?",
+    "options": ["South-West", "North-West", "South-East", "North"],
+    "answer": "South-West"
+  },
+
+
+  {
+    "id": 41,
+    "logical_level": 3,
+    "category": "Logical Reasoning",
+    "type": "mcq",
+    "question": "If A is the brother of B, and B is the sister of C, and C is the father of D, how is A related to D?",
+    "options": ["Uncle", "Father", "Brother", "Grandfather"],
+    "answer": "Uncle"
+  },
+  {
+    "id": 42,
+    "logical_level": 3,
+    "category": "Logical Reasoning",
+    "type": "mcq",
+    "question": "Complete the analogy: 27 : 9 :: 64 : ?",
+    "options": ["16", "8", "12", "18"],
+    "answer": "16"
+  },
+  {
+    "id": 43,
+    "logical_level": 3,
+    "category": "Logical Reasoning",
+    "type": "mcq",
+    "question": "Pointing to a photograph, A says, “He is the son of the only son of my mother.” How is A related to the person in the photograph?",
+    "options": ["Father", "Uncle", "Cousin", "Grandfather"],
+    "answer": "Father"
+  },
+  {
+    "id": 44,
+    "logical_level": 3,
+    "category": "Logical Reasoning",
+    "type": "mcq",
+    "question": "Find the missing number in the series: 4, 9, 20, 43, ?, 183",
+    "options": ["89", "70", "90", "100"],
+    "answer": "90"
+  },
+  {
+    "id": 45,
+    "logical_level": 3,
+    "category": "Logical Reasoning",
+    "type": "mcq",
+    "question": "In a row of students, Ravi is 15th from the left and 9th from the right. How many students are there in the row?",
+    "options": ["23", "24", "25", "22"],
+    "answer": "23"
+  },
+  {
+    "id": 46,
+    "logical_level": 3,
+    "category": "Logical Reasoning",
+    "type": "mcq",
+    "question": "Statements: All poets are writers. Some writers are singers. Conclusions: I. Some poets are singers. II. All writers are poets.",
+    "options": ["Only I follows", "Only II follows", "Both follow", "Neither follows"],
+    "answer": "Neither follows"
+  },
+  {
+    "id": 47,
+    "logical_level": 3,
+    "category": "Logical Reasoning",
+    "type": "mcq",
+    "question": "If it is 3:00 PM now, what will be the angle between the hour and minute hands after 30 minutes?",
+    "options": ["75°", "60°", "90°", "45°"],
+    "answer": "75°"
+  },
+  {
+    "id": 48,
+    "logical_level": 3,
+    "category": "Logical Reasoning",
+    "type": "mcq",
+    "question": "Which of the following is a mirror image of 'FLOP'?",
+    "options": ["˥ꞱO⅃Ⅎ", "ꟻ⅃OԀ", "Ɔ⅃OℲ", "None of the above"],
+    "answer": "ꟻ⅃OԀ"
+  },
+  {
+    "id": 49,
+    "logical_level": 3,
+    "category": "Logical Reasoning",
+    "type": "mcq",
+    "question": "If in a certain code, TABLE is written as GZYOV, how is CHAIR written?",
+    "options": ["XZSRP", "XUZHV", "XZUHV", "XZTGV"],
+    "answer": "XZUHV"
+  },
+  {
+    "id": 50,
+    "logical_level": 3,
+    "category": "Logical Reasoning",
+    "type": "mcq",
+    "question": "Which number should come next in the pattern: 1, 2, 6, 24, 120, ?",
+    "options": ["240", "720", "360", "600"],
+    "answer": "720"
+  }
+
+
+
+ 
+]

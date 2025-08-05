@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Assessment Result</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500&display=swap" rel="stylesheet"/>
+ 
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #667eea, #764ba2);
+      color: white;
+      margin: 0;
+      padding: 0;
+      
+      min-height: 100vh;
+      
+    }
+
+    .result-box {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 40px;
+      border-radius: 16px;
+      max-width: 700px;
+      width: 90%;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 30px;
+    }
+
+    .level-section {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 15px 25px;
+      border-radius: 12px;
+      margin: 15px 0;
+      text-align: left;
+    }
+
+    .level-section h2 {
+      margin-bottom: 8px;
+      font-size: 1.3rem;
+      color: #ffd;
+    }
+
+    .level-section p {
+      margin: 5px 0;
+      font-size: 1rem;
+    }
+
+    .overall {
+      margin-top: 25px;
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+
+    .anchor {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 12px 25px;
+      background: white;
+      color: #764ba2;
+      text-decoration: none;
+      border-radius: 30px;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    .anchor:hover {
+      background: #eee;
+    }
+      .div-class{
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+       height:800px; 
+      
+    }
+  </style>
+</head>
+<body>
+   {% include 'components/header.html' %}
+
+   <div class="div-class">
+  <div class="result-box">
+    <h1>Your Assessment Result</h1>
+    
+    <div id="levels">Loading your results...</div>
+    
+    <div class="overall" id="overall"></div>
+
+    <a class="anchor" href="/">Go to Home</a>
+  </div>
+</div>
+  <script>
+    fetch('/api/result')
+      .then(res => res.json())
+      .then(data => {
+        const levels = data.levels;
+        const container = document.getElementById('levels');
+        container.innerHTML = '';
+
+        for (const level in levels) {
+          const result = levels[level];
+          container.innerHTML += `
+            <div class="level-section">
+              <h2>${level}</h2>
+              <p>Total Questions: ${result.total}</p>
+              <p>Correct Answers: ${result.correct}</p>
+              <p>Score: ${result.score}</p>
+            </div>
+          `;
+        }
+
+        const overall = data.overall;
+        document.getElementById('overall').innerText = `Overall Score: ${overall.correct} / ${overall.total}`;
+      });
+  </script>
+   {% include 'components/footer.html' %}
+</body>
+</html>

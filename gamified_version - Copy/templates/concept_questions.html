@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>{{ concept }} - Quiz</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+   <style>
+    .fun-text {
+      font-family: 'Comic Neue', cursive;
+    }
+    .speech-bubble {
+      position: relative;
+      background: #42305c;
+      border-radius: 1em;
+      padding: 1em;
+      margin: 1em 0;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .speech-bubble:after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 10%;
+      width: 0;
+      height: 0;
+      border: 20px solid transparent;
+      border-top-color: #f0e6ff;
+      border-bottom: 0;
+      border-left: 0;
+      margin-left: -10px;
+      margin-bottom: -20px;
+    }
+    .user-message .speech-bubble {
+      background: #4f3184;
+      left: auto;
+      right: 10%;
+    }
+    .user-message .speech-bubble:after {
+      border-top-color: #f8f4ff;
+      left: auto;
+      right: 10%;
+    }
+    .confetti-btn {
+      background-image: linear-gradient(to right, #ff9a9e 0%, #fad0c4 51%, #fad0c4 100%);
+      background-size: 200% auto;
+      transition: 0.5s;
+    }
+    .confetti-btn:hover {
+      background-position: right center;
+    }
+    .bullet-points {
+      list-style-type: none;
+      padding-left: 0;
+    }
+    .bullet-points li {
+      position: relative;
+      padding-left: 1.5em;
+      margin-bottom: 0.5em;
+    }
+    .bullet-points li:before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: #8b5cf6;
+      font-size: 1.2em;
+    }
+    .help-option {
+      display: inline-block;
+      margin: 5px;
+      padding: 8px 12px;
+      background-color: #6b46c1;
+      color: white;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .help-option:hover {
+      background-color: #553c9a;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body class="dark:bg-gradient-to-br dark:from-gray-900 dark:via-purple-900 dark:to-gray-800 bg-gradient-to-r from-yellow-50 via-pink-50 to-purple-50 min-h-screen py-10 px-4 font-['Inter'] transition-colors duration-300">  
+  <div class="max-w-6xl mx-auto dark:bg-gray-800 bg-white p-8 rounded-3xl shadow-xl relative border dark:border-gray-700 border-gray-200">
+    
+    <!-- Theme Toggle -->
+    <button id="theme-toggle" class="absolute top-4 right-4 p-2 rounded-full dark:bg-gray-700 bg-gray-200 hover:scale-110 transition-transform">
+      <svg id="theme-icon" class="w-6 h-6 dark:text-yellow-300 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path id="theme-path" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+      </svg>
+    </button>
+
+    <!-- Timer -->
+    <div id="timer" class="absolute top-4 left-4 text-lg font-semibold dark:text-purple-300 text-red-600 bg-white dark:bg-gray-900 px-3 py-1 rounded-full shadow-inner animate-pulse flex items-center">
+      <i class="fas fa-clock mr-2"></i>
+      <span>15:00</span>
+    </div>
+
+    <h1 class="text-4xl font-bold text-center dark:text-purple-300 text-purple-800 mb-6 bg-gradient-to-r dark:from-purple-400 dark:to-pink-400 from-purple-600 to-pink-600 bg-clip-text text-transparent fun-text">{{ concept }} - Grade {{ grade }}</h1>
+
+    <div class="text-center mb-6">
+      <span class="inline-block px-4 py-2 rounded-full dark:bg-purple-900/50 bg-purple-100 text-purple-800 dark:text-purple-200 font-semibold fun-text">
+        <i class="fas fa-trophy mr-2"></i>Level {{ level }}
+      </span>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-3 mb-8 relative">
+      <div id="progress-bar" class="bg-gradient-to-r from-purple-500 to-pink-500 h-3 rounded-full transition-all duration-500" style="width: 0%"></div>
+      <div id="progress-text" class="absolute top-0 left-1/2 transform -translate-x-1/2 text-xs font-bold dark:text-white text-gray-800">0%</div>
+    </div>
+
+    <div class="flex flex-col md:flex-row gap-6">
+      <!-- Question Box -->
+      <div id="question-box" class="flex-1 space-y-6 p-6 bg-gradient-to-br from-purple-50 to-pink-50 dark:from-gray-700 dark:to-gray-800 rounded-2xl shadow-md border border-purple-100 dark:border-gray-600">
+        <h2 class="text-2xl font-bold mb-4 dark:text-white text-gray-800 fun-text">What is the value of the tens digit in 14?</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+          <button onclick="selectOption(this, '1')" class="option-btn bg-purple-100 text-purple-800 px-6 py-4 rounded-xl hover:bg-purple-200 transition-all duration-300 text-lg font-medium fun-text hover:scale-105 transform">
+            <span class="mr-2">🔢</span>1
+          </button>
+          <button onclick="selectOption(this, '2')" class="option-btn bg-purple-100 text-purple-800 px-6 py-4 rounded-xl hover:bg-purple-200 transition-all duration-300 text-lg font-medium fun-text hover:scale-105 transform">
+            <span class="mr-2">🔢</span>2
+          </button>
+          <button onclick="selectOption(this, '3')" class="option-btn bg-purple-100 text-purple-800 px-6 py-4 rounded-xl hover:bg-purple-200 transition-all duration-300 text-lg font-medium fun-text hover:scale-105 transform">
+            <span class="mr-2">🔢</span>3
+          </button>
+          <button onclick="selectOption(this, '4')" class="option-btn bg-purple-100 text-purple-800 px-6 py-4 rounded-xl hover:bg-purple-200 transition-all duration-300 text-lg font-medium fun-text hover:scale-105 transform">
+            <span class="mr-2">🔢</span>4
+          </button>
+        </div>
+        
+        <!-- Navigation Buttons - Moved inside question box -->
+        <div class="flex justify-between mt-6">
+          <button id="prev-btn" onclick="loadPreviousQuestion()" class="bg-gradient-to-r dark:from-gray-600 dark:to-gray-700 from-gray-400 to-gray-500 text-white px-6 py-3 rounded-lg hover:shadow-lg transition-all duration-300 flex items-center hidden fun-text">
+            <i class="fas fa-arrow-left mr-2"></i>
+            Previous
+          </button>
+          <button id="submit-btn" onclick="submitAnswer()" class="bg-gradient-to-r dark:from-blue-600 dark:to-blue-700 from-blue-500 to-blue-600 text-white px-8 py-3 rounded-lg hover:shadow-lg hover:scale-105 transition-all duration-300 flex items-center ml-auto fun-text">
+            Submit Answer
+            <i class="fas fa-check ml-2"></i>
+          </button>
+        </div>
+      </div>
+      
+
+      <!-- Chat Bot Interface - Initially hidden -->
+      <div id="chat-container" class="flex-1 bg-gradient-to-br from-blue-50 to-cyan-50 dark:from-gray-700 dark:to-gray-800 rounded-2xl shadow-md border border-blue-100 dark:border-gray-600 overflow-hidden flex flex-col hidden">
+        <div class="dark:bg-gray-700 bg-blue-100 p-4 flex items-center">
+          <div class="w-10 h-10 rounded-full bg-purple-500 flex items-center justify-center mr-3">
+            <i class="fas fa-robot text-white text-xl"></i>
+          </div>
+          <span class="font-medium text-lg fun-text">Math Buddy</span>
+          <button id="minimize-chat" class="ml-auto text-gray-500 hover:text-gray-700 dark:hover:text-gray-300">
+            <i class="fas fa-window-minimize"></i>
+          </button>
+        </div>
+        
+        <div id="chat-messages" class="flex-1 overflow-y-auto p-4 dark:bg-gray-800/50 bg-white/50">
+          <!-- Messages will appear here -->
+        </div>
+        
+        <div class="p-3 border-t dark:border-gray-700 border-blue-200 dark:bg-gray-700 bg-blue-100">
+          <form id="chat-form" class="flex">
+            <input type="text" id="chat-input" placeholder="Ask Math Buddy..." 
+                   class="flex-1 dark:bg-gray-600 bg-white dark:text-white text-gray-800 rounded-l-lg px-4 py-3 focus:outline-none border-0 fun-text">
+            <button type="submit" class="bg-purple-500 hover:bg-purple-600 text-white px-5 py-3 rounded-r-lg transition-all duration-300 hover:scale-105 transform">
+              <i class="fas fa-paper-plane"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hint Box -->
+    <div id="hint-box" class="mt-6 hidden animate__animated animate__fadeIn">
+      <div class="dark:bg-yellow-900/30 bg-yellow-100 p-4 rounded-xl border dark:border-yellow-800 border-yellow-300">
+        <div class="flex items-start">
+          <div class="w-10 h-10 rounded-full bg-yellow-400 flex items-center justify-center mr-3 flex-shrink-0">
+            <span class="text-xl">💡</span>
+          </div>
+          <div>
+            <p id="hint-text" class="dark:text-yellow-200 text-yellow-800 font-medium fun-text"></p>
+            <button onclick="retryWithHint()" class="mt-3 confetti-btn text-white px-5 py-2 rounded-lg hover:shadow-lg transition-all duration-300 flex items-center fun-text">
+              <i class="fas fa-redo mr-2"></i>
+              Try Again with Hint
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Wrong Attempt Message -->
+    <div id="wrong-attempt-message" class="hidden animate__animated animate__shakeX mt-6 dark:bg-red-900/30 bg-red-100 dark:text-red-200 text-red-800 border dark:border-red-800 border-red-300 p-5 rounded-xl">
+      <div class="flex items-center">
+        <div class="w-12 h-12 rounded-full bg-red-400 flex items-center justify-center mr-3 flex-shrink-0">
+          <i class="fas fa-exclamation text-white text-xl"></i>
+        </div>
+        <div>
+          <p class="text-xl font-bold fun-text">Oops! Not quite right!</p>
+          <p class="mt-1 fun-text">That's okay! Let's try again. Remember, mistakes help us learn!</p>
+        </div>
+      </div>
+      <button onclick="retryQuestion()" class="mt-4 bg-gradient-to-r dark:from-blue-700 dark:to-blue-800 from-blue-500 to-blue-600 text-white px-6 py-2 rounded-lg hover:shadow-lg transition-all duration-300 flex items-center mx-auto fun-text">
+        <i class="fas fa-redo mr-2"></i>
+        Try Again
+      </button>
+    </div>
+
+    <!-- Block Message -->
+    <div id="block-message" class="hidden animate__animated animate__fadeIn mt-6 dark:bg-red-900/30 bg-red-100 dark:text-red-200 text-red-800 border dark:border-red-800 border-red-300 p-5 rounded-xl">
+      <div class="flex items-center">
+        <div class="w-12 h-12 rounded-full bg-red-500 flex items-center justify-center mr-3 flex-shrink-0">
+          <i class="fas fa-lock text-white text-xl"></i>
+        </div>
+        <div>
+          <p class="text-xl font-bold fun-text">Let's Learn First!</p>
+          <p class="mt-1 fun-text">Math Buddy can help explain this concept before we try again!</p>
+        </div>
+      </div>
+      <button onclick="openChatWithConcept()" class="mt-4 bg-gradient-to-r dark:from-blue-700 dark:to-blue-800 from-blue-500 to-blue-600 text-white px-6 py-2 rounded-lg hover:shadow-lg transition-all duration-300 flex items-center mx-auto fun-text">
+        <i class="fas fa-graduation-cap mr-2"></i>
+        Learn with Math Buddy
+      </button>
+    </div>
+
+    <!-- Level Complete -->
+    <div id="level-complete" class="mt-10 text-center hidden animate__animated animate__bounceIn">
+      <div class="dark:bg-green-900/30 bg-green-100 dark:text-green-200 text-green-800 border dark:border-green-800 border-green-300 p-6 rounded-xl">
+        <div class="flex flex-col items-center">
+          <div class="w-20 h-20 rounded-full bg-green-400 flex items-center justify-center mb-4 animate__animated animate__tada">
+            <i class="fas fa-trophy text-white text-3xl"></i>
+          </div>
+          <h2 class="text-3xl font-bold mb-3 bg-gradient-to-r dark:from-green-400 dark:to-teal-400 from-green-600 to-teal-600 bg-clip-text text-transparent fun-text">Awesome Job!</h2>
+          <p class="mb-5 text-lg fun-text">You're a math superstar! 🌟 Ready for the next challenge?</p>
+          <a href="?level={{ level + 1 }}" class="confetti-btn text-white px-8 py-3 rounded-lg hover:shadow-lg hover:scale-105 transition-all duration-300 inline-flex items-center fun-text">
+            Level {{ level + 1 }} Here I Come!
+            <i class="fas fa-arrow-right ml-2"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Back Link -->
+    <div class="mt-8 text-center">
+      <a href="/" class="inline-flex items-center dark:text-purple-300 text-purple-600 hover:underline fun-text">
+        <i class="fas fa-home mr-2"></i>
+        Back to Grades
+      </a>
+    </div>
+  </div>
+
+<script>
+  const gradeQuestions = {{ questions | tojson | safe }};
+  const concept = "{{ concept }}";
+  const grade = "{{ grade }}";
+  const level = parseInt("{{ level }}");
+  let current = 0;
+  let wrongAttempts = 0;
+  let totalWrong = 0;
+  let selectedOption = null;
+  let userSelections = Array(gradeQuestions.length).fill(null);
+  let wrongMap = {};
+  let isLearningConcept = false;
+  let isConceptLearningMode = false;
+  let learningConceptQuestionIndex = null;
+  
+  const GROQ_API_KEY = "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";
+  
+  let chatHistory = [
+    {
+      role: "system",
+      content: `You are Math Buddy, a friendly math tutor for grade ${grade} students. 
+                Always format your responses with clear point-wise explanations using bullet points (*).
+                Use simple language with 1-2 examples and emojis to highlight key points.
+                Keep responses under 6 bullet points.`
+    }
+  ];
+
+  // Theme Toggle
+  const themeToggle = document.getElementById('theme-toggle');
+  const themeIcon = document.getElementById('theme-icon');
+  const themePath = document.getElementById('theme-path');
+  
+  themeToggle.addEventListener('click', () => {
+    document.documentElement.classList.toggle('dark');
+    
+    if (document.documentElement.classList.contains('dark')) {
+      // Switch to moon icon
+      themePath.setAttribute('d', 'M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z');
+    } else {
+      // Switch to sun icon
+      themePath.setAttribute('d', 'M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z');
+    }
+    
+    // Save preference to localStorage
+    const isDark = document.documentElement.classList.contains('dark');
+    localStorage.setItem('darkMode', isDark);
+  });
+
+  // Check for saved theme preference
+  if (localStorage.getItem('darkMode') === 'true') {
+    document.documentElement.classList.add('dark');
+    themePath.setAttribute('d', 'M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z');
+  }
+
+  // Chat Bot Functionality
+  const minimizeChat = document.getElementById('minimize-chat');
+  const chatContainer = document.getElementById('chat-container');
+  const chatForm = document.getElementById('chat-form');
+  const chatInput = document.getElementById('chat-input');
+  const chatMessages = document.getElementById('chat-messages');
+
+  let isChatMinimized = false;
+  
+  minimizeChat.addEventListener('click', () => {
+    if (isChatMinimized) {
+      chatContainer.classList.remove('hidden');
+      minimizeChat.innerHTML = '<i class="fas fa-window-minimize"></i>';
+    } else {
+      chatContainer.classList.add('hidden');
+      minimizeChat.innerHTML = '<i class="fas fa-window-maximize"></i>';
+    }
+    isChatMinimized = !isChatMinimized;
+  });
+
+  chatForm.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const message = chatInput.value.trim();
+    if (message === '') return;
+    
+    // Add user message to chat
+    addChatMessage(message, 'user');
+    chatHistory.push({
+      role: "user",
+      content: message
+    });
+    
+    chatInput.value = '';
+    chatInput.disabled = true;
+    
+    // Show typing indicator
+    const typingIndicator = addTypingIndicator();
+    
+    try {
+      let botResponse;
+      
+      // Check if we're in concept learning mode and user said "yes"
+      if (isConceptLearningMode && (message.toLowerCase().includes('yes') || message.toLowerCase().includes('yeah') || message.toLowerCase().includes('yep'))) {
+        // Return to the question
+        botResponse = "* Great! Let's try the question again. You've got this! 💪\n* Remember the key points we discussed.\n* Take your time and think carefully!";
+        
+        // Remove typing indicator before redirecting
+        removeTypingIndicator();
+        
+        // Add bot response to chat
+        addChatMessage(botResponse, 'bot');
+        chatHistory.push({
+          role: "assistant",
+          content: botResponse
+        });
+        
+        // Return to the question after a short delay
+        setTimeout(returnToQuestionAfterLearning, 1000);
+        return;
+      }
+      
+      // Otherwise get normal response
+      botResponse = await getGroqResponse(chatHistory);
+      
+      // Remove typing indicator
+      removeTypingIndicator();
+      
+      // Add bot response to chat
+      addChatMessage(botResponse, 'bot');
+      chatHistory.push({
+        role: "assistant",
+        content: botResponse
+      });
+      
+    } catch (error) {
+      console.error("Chat error:", error);
+      removeTypingIndicator();
+      
+      const errorMsg = "* Oops! My circuits are tangled. 🤖⚡\n* Let me try that again...\n* Please ask your question one more time!";
+      addChatMessage(errorMsg, 'bot');
+      chatHistory.push({
+        role: "assistant",
+        content: errorMsg
+      });
+    } finally {
+      chatInput.disabled = false;
+      chatInput.focus();
+    }
+  });
+
+  function addTypingIndicator() {
+    const typingIndicator = document.createElement('div');
+    typingIndicator.id = 'typing-indicator';
+    typingIndicator.className = 'message bot-message mb-3';
+    typingIndicator.innerHTML = `
+      <div class="dark:bg-purple-900/50 bg-purple-100 p-3 rounded-lg inline-block max-w-xs">
+        <div class="flex space-x-1">
+          <div class="w-2 h-2 rounded-full bg-purple-400 animate-bounce"></div>
+          <div class="w-2 h-2 rounded-full bg-purple-400 animate-bounce" style="animation-delay: 0.2s"></div>
+          <div class="w-2 h-2 rounded-full bg-purple-400 animate-bounce" style="animation-delay: 0.4s"></div>
+        </div>
+      </div>
+    `;
+    chatMessages.appendChild(typingIndicator);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+    return typingIndicator;
+  }
+
+  function removeTypingIndicator() {
+    const indicator = document.getElementById('typing-indicator');
+    if (indicator) {
+      indicator.remove();
+    }
+  }
+
+  function addChatMessage(message, sender) {
+    const messageDiv = document.createElement('div');
+    messageDiv.className = `message ${sender}-message mb-4`;
+    
+    // Format bullet points for bot responses
+    if (sender === 'bot') {
+        // Replace asterisks or dashes with proper bullet points
+        let formattedMessage = message.replace(/\*\s*(.+?)(?=\n|$)/g, '<li>$1</li>');
+        
+        // If message contains list items, wrap in <ul>
+        if (formattedMessage.includes('<li>')) {
+            formattedMessage = `<ul class="bullet-points pl-5 space-y-1">${formattedMessage}</ul>`;
+        }
+        
+        messageDiv.innerHTML = `
+            <div class="flex items-start">
+                <div class="w-8 h-8 rounded-full bg-purple-500 flex items-center justify-center mr-2 flex-shrink-0">
+                    <i class="fas fa-robot text-white text-sm"></i>
+                </div>
+                <div class="speech-bubble">
+                    <div class="dark:text-gray-200 text-gray-700 fun-text">${formattedMessage}</div>
+                </div>
+            </div>
+        `;
+    } else {
+        // User messages remain unchanged
+        messageDiv.innerHTML = `
+            <div class="flex items-start justify-end">
+                <div class="speech-bubble">
+                    <p class="dark:text-gray-200 text-gray-700 fun-text">${message}</p>
+                </div>
+                <div class="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center ml-2 flex-shrink-0">
+                    <i class="fas fa-user text-white text-sm"></i>
+                </div>
+            </div>
+        `;
+    }
+    
+    chatMessages.appendChild(messageDiv);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+
+  // Quiz Functions
+  function renderQuestion() {
+    const q = gradeQuestions[current];
+    selectedOption = userSelections[current] || null;
+    document.getElementById("hint-box").classList.add("hidden");
+    document.getElementById("wrong-attempt-message").classList.add("hidden");
+    document.getElementById("block-message").classList.add("hidden");
+    
+    const box = document.getElementById("question-box");
+    box.innerHTML = `
+      <h2 class="text-2xl font-bold mb-4 dark:text-white text-gray-800 fun-text">${q.question}</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+        ${q.options.map((opt, index) => `
+          <button onclick="selectOption(this, '${opt}')"
+            class="option-btn bg-purple-100 text-purple-800 px-6 py-4 rounded-xl hover:bg-purple-200 transition-all duration-300 text-lg font-medium fun-text hover:scale-105 transform">
+            <span class="mr-2">${getOptionEmoji(index)}</span>${opt}
+          </button>`).join('')}
+      </div>
+      <!-- Navigation Buttons - Inside question box -->
+      <div class="flex justify-between mt-6">
+        <button id="prev-btn" onclick="loadPreviousQuestion()" class="bg-gradient-to-r dark:from-gray-600 dark:to-gray-700 from-gray-400 to-gray-500 text-white px-6 py-3 rounded-lg hover:shadow-lg transition-all duration-300 flex items-center hidden fun-text">
+          <i class="fas fa-arrow-left mr-2"></i>
+          Previous
+        </button>
+        <button id="submit-btn" onclick="submitAnswer()" class="bg-gradient-to-r dark:from-blue-600 dark:to-blue-700 from-blue-500 to-blue-600 text-white px-8 py-3 rounded-lg hover:shadow-lg hover:scale-105 transition-all duration-300 flex items-center ml-auto fun-text">
+          Submit Answer
+          <i class="fas fa-check ml-2"></i>
+        </button>
+      </div>
+    `;
+
+    if (selectedOption) {
+      const buttons = document.querySelectorAll(".option-btn");
+      buttons.forEach(b => {
+        if (b.textContent.trim().includes(selectedOption)) {
+          b.classList.add("ring-2", "ring-purple-500");
+        }
+      });
+    }
+
+    document.getElementById("prev-btn").classList.toggle("hidden", current === 0);
+    document.getElementById("submit-btn").classList.remove("hidden");
+    
+    // Update progress
+    updateProgress();
+  }
+
+  function getOptionEmoji(index) {
+    const emojis = ["🔢", "🧮", "📐", "📊", "🔣", "✏️"];
+    return emojis[index % emojis.length];
+  }
+
+  function updateProgress() {
+    const answered = userSelections.filter(sel => sel !== null).length;
+    const total = gradeQuestions.length;
+    const progress = Math.round((answered / total) * 100);
+    
+    document.getElementById("progress-bar").style.width = `${progress}%`;
+    document.getElementById("progress-text").textContent = `${progress}%`;
+  }
+
+  async function getGroqResponse(messages) {
+    try {
+      const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${GROQ_API_KEY}`
+        },
+        body: JSON.stringify({
+          model: "llama3-70b-8192",
+          messages: messages,
+          temperature: 0.7,
+          max_tokens: 512
+        })
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        console.error("Groq API error:", errorData);
+        throw new Error(`API request failed with status ${response.status}`);
+      }
+
+      const data = await response.json();
+      
+      if (!data.choices || !data.choices[0] || !data.choices[0].message) {
+        throw new Error("Invalid response structure from Groq API");
+      }
+      
+      return data.choices[0].message.content;
+      
+    } catch (error) {
+      console.error("Error in getGroqResponse:", error);
+      throw error;
+    }
+  }
+
+  function selectOption(btn, value) {
+    selectedOption = value;
+    document.querySelectorAll(".option-btn").forEach(b => b.classList.remove("ring-8", "ring-purple-500"));
+    btn.classList.add("ring-8", "ring-purple-400");
+  }
+
+  function submitAnswer() {
+    if (!selectedOption) {
+      return;
+    }
+
+    const q = gradeQuestions[current];
+    const buttons = document.querySelectorAll(".option-btn");
+    buttons.forEach(b => b.disabled = true);
+
+    userSelections[current] = selectedOption;
+
+    if (selectedOption === q.answer) {
+      wrongAttempts = 0;
+      const correctBtn = [...buttons].find(b => b.textContent.trim().includes(q.answer));
+      correctBtn.classList.add("bg-green-500", "text-black");
+      
+      // Add celebration message to chat
+      const celebrationMessages = [
+        "* Wow! You're on fire! 🔥\n* Perfect answer! 🌟",
+        "* Math genius alert! 🚨\n* You nailed this one!",
+        "* You make math look easy! 😎\n* That was perfect!"
+      ];
+      const randomMsg = celebrationMessages[Math.floor(Math.random() * celebrationMessages.length)];
+      if (chatContainer.classList.contains('hidden')) {
+        // Only show chat if it's already visible
+      } else {
+        addChatMessage(randomMsg, 'bot');
+        chatHistory.push({
+          role: "assistant",
+          content: randomMsg
+        });
+      }
+      
+      setTimeout(() => {
+        triggerConfetti();
+      }, 300);
+      
+      setTimeout(() => {
+        loadNextQuestion();
+      }, 1500);
+
+    } else {
+      const wrongBtn = [...buttons].find(b => b.textContent.trim().includes(selectedOption));
+      wrongBtn.classList.add("bg-red-500", "text-white");
+
+      wrongAttempts++;
+      totalWrong++;
+      wrongMap[current] = (wrongMap[current] || 0) + 1;
+
+      // First show wrong attempt message
+      if (wrongAttempts === 1) {
+        showWrongAttemptMessage();
+        return;
+      }
+
+      // After second wrong attempt, show hint
+      if (wrongAttempts === 2) {
+        showHint();
+        return;
+      }
+
+      // After third wrong attempt or too many total wrong answers, block and show chat
+      if (wrongAttempts >= 3 || totalWrong > gradeQuestions.length / 2) {
+        blockTest();
+        // Show chat bot on first wrong attempt
+        if (wrongAttempts === 1) {
+          chatContainer.classList.remove('hidden');
+          addChatMessage("* Oops! That wasn't quite right. 😊\n* Would you like some help with this question?\n* I can explain the concept to you!", 'bot');
+          chatHistory.push({
+            role: "assistant",
+            content: "* Oops! That wasn't quite right. 😊\n* Would you like some help with this question?\n* I can explain the concept to you!"
+          });
+        }
+        return;
+      }
+    }
+  }
+
+  function showWrongAttemptMessage() {
+    document.getElementById("wrong-attempt-message").classList.remove("hidden");
+    document.getElementById("submit-btn").classList.add("hidden");
+    
+    // Show chat bot on first wrong attempt
+    chatContainer.classList.remove('hidden');
+    const encouragingMessages = [
+      "* Don't worry! Mistakes are how we learn! 😊\n* Let's try this again!",
+      "* Almost there! Let's try again! 💪\n* You're getting closer!",
+      "* You're making progress! 🌟\n* Try once more with what you've learned!"
+    ];
+    const randomMsg = encouragingMessages[Math.floor(Math.random() * encouragingMessages.length)];
+    addChatMessage(randomMsg, 'bot');
+    chatHistory.push({
+      role: "assistant",
+      content: randomMsg
+    });
+  }
+
+  function showHint() {
+    const hint = gradeQuestions[current].hint || "Try breaking the problem down into smaller steps!";
+    document.getElementById("hint-text").textContent = `💡 ${hint}`;
+    document.getElementById("hint-box").classList.remove("hidden");
+    document.getElementById("wrong-attempt-message").classList.add("hidden");
+    document.getElementById("submit-btn").classList.add("hidden");
+    
+    // Add hint message to chat
+    addChatMessage(`* Here's a hint to help you:\n* ${hint}\n* Try using this to solve the problem!`, 'bot');
+    chatHistory.push({
+      role: "assistant",
+      content: `* Here's a hint to help you:\n* ${hint}\n* Try using this to solve the problem!`
+    });
+  }
+
+  function retryQuestion() {
+    document.getElementById("wrong-attempt-message").classList.add("hidden");
+    
+    const buttons = document.querySelectorAll(".option-btn");
+    buttons.forEach(b => {
+      b.disabled = false;
+      b.classList.remove("bg-red-500", "text-white", "bg-green-500");
+    });
+    
+    document.getElementById("submit-btn").classList.remove("hidden");
+  }
+
+  function retryWithHint() {
+    document.getElementById("hint-box").classList.add("hidden");
+    
+    const buttons = document.querySelectorAll(".option-btn");
+    buttons.forEach(b => {
+      b.disabled = false;
+      b.classList.remove("bg-red-500", "text-white", "bg-green-500");
+    });
+    
+    document.getElementById("submit-btn").classList.remove("hidden");
+  }
+
+  function blockTest() {
+    document.getElementById("submit-btn").classList.add("hidden");
+    document.getElementById("prev-btn").classList.add("hidden");
+    document.getElementById("wrong-attempt-message").classList.add("hidden");
+    document.getElementById("hint-box").classList.add("hidden");
+    document.getElementById("block-message").classList.remove("hidden");
+    
+    // Add message to chat about learning the concept
+    addChatMessage("* Let me help you understand this concept better! 🤔\n* What part is confusing you?", 'bot');
+    chatHistory.push({
+      role: "assistant",
+      content: "* Let me help you understand this concept better! 🤔\n* What part is confusing you?"
+    });
+  }
+
+  async function openChatWithConcept() {
+    // Show chat container if minimized
+    chatContainer.classList.remove("hidden");
+    isChatMinimized = false;
+    minimizeChat.innerHTML = '<i class="fas fa-window-minimize"></i>';
+    
+    // Hide block message
+    document.getElementById("block-message").classList.add("hidden");
+    
+    // Set learning mode and store current question index
+    isConceptLearningMode = true;
+    learningConceptQuestionIndex = current;
+    
+    // Clear chat messages and history (except initial messages)
+    chatMessages.innerHTML = '';
+    
+    chatHistory = [
+      {
+        role: "system",
+        content: `You are Math Buddy, a friendly math tutor for grade ${grade} students. 
+                  Always format responses with clear bullet points (*). 
+                  First ask what kind of help the student needs, then provide detailed explanations.
+                  After explaining, ask if they understood and want to try again.`
+      }
+    ];
+    
+    const q = gradeQuestions[current];
+    
+    // Initial system message to set context
+    chatHistory.push({
+      role: "system",
+      content: `The student needs help with this math concept: "${concept}". 
+                The current question is: "${q.question}" 
+                The correct answer is: "${q.answer}".
+                First ask what specific help they need with options.`
+    });
+    
+    // Add initial bot message with help options
+    const welcomeMsg = `* I see you're working on: "${q.question}"\n\n* What kind of help would you like?\n\n` + 
+      `<div class="flex flex-wrap mt-2">
+        <div class="help-option" onclick="selectHelpOption('explain concept')">Explain the concept</div>
+        <div class="help-option" onclick="selectHelpOption('step by step')">Step-by-step solution</div>
+        <div class="help-option" onclick="selectHelpOption('similar example')">Similar example</div>
+        <div class="help-option" onclick="selectHelpOption('common mistakes')">Common mistakes</div>
+      </div>`;
+    
+    const messageDiv = document.createElement('div');
+    messageDiv.className = 'message bot-message mb-4';
+    messageDiv.innerHTML = `
+      <div class="flex items-start">
+        <div class="w-8 h-8 rounded-full bg-purple-500 flex items-center justify-center mr-2 flex-shrink-0">
+          <i class="fas fa-robot text-white text-sm"></i>
+        </div>
+        <div class="speech-bubble">
+          <div class="dark:text-gray-200 text-gray-700 fun-text">${welcomeMsg}</div>
+        </div>
+      </div>
+    `;
+    chatMessages.appendChild(messageDiv);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+    
+    chatHistory.push({
+      role: "assistant",
+      content: welcomeMsg
+    });
+  }
+
+   async function selectHelpOption(option) {
+    // Add user's selection to chat
+    const userMsg = `I'd like help with: ${option}`;
+    addChatMessage(userMsg, 'user');
+    chatHistory.push({
+      role: "user",
+      content: userMsg
+    });
+    
+    // Show typing indicator
+    const typingIndicator = addTypingIndicator();
+    
+    // Get current question details
+    const currentConcept = "{{ concept }}";
+    const currentQuestion = gradeQuestions[current].question;
+    const correctAnswer = gradeQuestions[current].answer;
+    const questionType = gradeQuestions[current].type || "problem"; // Add type to your questions if needed
+    
+    try {
+      let botResponse = "";
+      let prompt = [];
+      
+      // Dynamic prompt based on selected option
+      switch(option) {
+        case 'explain concept':
+          prompt = [
+            {
+              role: "system",
+              content: `Explain ${currentConcept} to a grade ${grade} student. 
+                        Focus on the core concept needed for: "${currentQuestion}".
+                        Use bullet points (*), simple language, and 1-2 examples.`
+            },
+            {
+              role: "user",
+              content: `Explain ${currentConcept} as it relates to this question. 
+                       Keep it under 6 bullet points. Question: "${currentQuestion}"`
+            }
+          ];
+          break;
+          
+        case 'step by step':
+          prompt = [
+            {
+              role: "system",
+              content: `Provide step-by-step solution for a grade ${grade} ${currentConcept} problem.
+                        Break down the solution to: "${currentQuestion}" into clear steps.
+                        The correct answer is ${correctAnswer}.`
+            },
+            {
+              role: "user",
+              content: `Show step-by-step solution for this ${currentConcept} problem:
+                       "${currentQuestion}". Number each step clearly.`
+            }
+          ];
+          break;
+          
+        case 'similar example':
+          prompt = [
+            {
+              role: "system",
+              content: `Create a similar ${currentConcept} example for grade ${grade}.
+                        Relate it to the original question: "${currentQuestion}".
+                        Show the solution process and highlight key learning points.`
+            },
+            {
+              role: "user",
+              content: `Provide a similar ${currentConcept} example that helps understand:
+                       "${currentQuestion}". Include solution and key takeaways.`
+            }
+          ];
+          break;
+          
+        case 'common mistakes':
+          prompt = [
+            {
+              role: "system",
+              content: `List common mistakes for ${currentConcept} problems like:
+                        "${currentQuestion}". Explain why they're wrong and how to avoid them.
+                        Focus on grade ${grade} level.`
+            },
+            {
+              role: "user",
+              content: `What are common mistakes with ${currentConcept} problems like this:
+                       "${currentQuestion}"? Provide 3-4 mistakes with explanations.`
+            }
+          ];
+          break;
+      }
+      
+      // Get dynamic response from Groq
+      const dynamicResponse = await getGroqResponse(prompt);
+      
+      // Format the response with follow-up
+      botResponse = `${dynamicResponse}\n\n<div class="mt-3">
+        <button onclick="userResponse('yes')" class="bg-green-500 text-white px-4 py-2 rounded-lg mr-2">Yes, I understand</button>
+        <button onclick="userResponse('no')" class="bg-blue-500 text-white px-4 py-2 rounded-lg">No, explain differently</button>
+      </div>`;
+      
+      addChatMessage(botResponse, 'bot');
+      chatHistory.push({
+        role: "assistant",
+        content: botResponse
+      });
+      
+    } catch (error) {
+      console.error("Error generating help:", error);
+      removeTypingIndicator();
+      
+      const errorMsg = `* Oops! Had trouble generating ${option} help.\n* Let me try again...\n\n<div class="mt-3">
+        <button onclick="selectHelpOption('${option}')" class="bg-purple-500 text-white px-4 py-2 rounded-lg">Try Again</button>
+      </div>`;
+      
+      addChatMessage(errorMsg, 'bot');
+      chatHistory.push({
+        role: "assistant",
+        content: errorMsg
+      });
+    } finally {
+      removeTypingIndicator();
+    }
+  }
+
+  function userResponse(response) {
+    const message = response === 'yes' ? 'Yes, I understand now' : 'No, please explain differently';
+    addChatMessage(message, 'user');
+    chatHistory.push({
+      role: "user",
+      content: message
+    });
+    
+    // Show typing indicator
+    const typingIndicator = addTypingIndicator();
+    
+    setTimeout(async () => {
+      removeTypingIndicator();
+      
+      if (response === 'yes') {
+        const botResponse = `* Great! Let's try the question again. 💪\n* You've got this!\n* I'll return you to the question now...`;
+        addChatMessage(botResponse, 'bot');
+        chatHistory.push({
+          role: "assistant",
+          content: botResponse
+        });
+        
+        // Return to question after delay
+        setTimeout(returnToQuestionAfterLearning, 1500);
+      } else {
+        const botResponse = `* No problem! Let me explain differently.\n* Sometimes it helps to...\n* Another way to think about it is...\n* Does this alternative explanation help?\n\n<div class="mt-3">
+          <button onclick="userResponse('yes')" class="bg-green-500 text-white px-4 py-2 rounded-lg mr-2">Yes, now I get it</button>
+          <button onclick="userResponse('no')" class="bg-blue-500 text-white px-4 py-2 rounded-lg">Still confused</button>
+        </div>`;
+        addChatMessage(botResponse, 'bot');
+        chatHistory.push({
+          role: "assistant",
+          content: botResponse
+        });
+      }
+    }, 1000);
+  }
+
+  function returnToQuestionAfterLearning() {
+    // Exit concept learning mode
+    isConceptLearningMode = false;
+    
+    // Return to the original question
+    current = learningConceptQuestionIndex;
+    renderQuestion();
+    
+    // Restore the user's previous selection if any
+    if (userSelections[current]) {
+        const buttons = document.querySelectorAll(".option-btn");
+        buttons.forEach(b => {
+            if (b.textContent.trim().includes(userSelections[current])) {
+                b.classList.add("ring-2", "ring-purple-500");
+            }
+        });
+    }
+    
+    // Show the submit button
+    document.getElementById("submit-btn").classList.remove("hidden");
+    
+    // Minimize the chat
+    chatContainer.classList.add("hidden");
+    isChatMinimized = true;
+    minimizeChat.innerHTML = '<i class="fas fa-window-maximize"></i>';
+  }
+
+  function triggerConfetti() {
+    // Main burst
+    confetti({
+      particleCount: 200,
+      spread: 90,
+      origin: { y: 0.6 },
+      colors: ['#4ade80', '#60a5fa', '#fbbf24', '#f472b6', '#a855f7']
+    });
+    
+    // Left burst after delay
+    setTimeout(() => {
+      confetti({
+        particleCount: 100,
+        angle: 60,
+        spread: 65,
+        origin: { x: 0, y: 0.7 },
+        colors: ['#34d399', '#93c5fd', '#f59e0b']
+      });
+    }, 200);
+    
+    // Right burst after delay
+    setTimeout(() => {
+      confetti({
+        particleCount: 100,
+        angle: 120,
+        spread: 65,
+        origin: { x: 1, y: 0.7 },
+        colors: ['#a78bfa', '#fca5a5', '#7dd3fc']
+      });
+    }, 400);
+    
+    // Additional bursts from bottom
+    setTimeout(() => {
+      confetti({
+        particleCount: 150,
+        angle: 90,
+        spread: 45,
+        origin: { y: 1 },
+        colors: ['#f472b6', '#ec4899', '#d946ef']
+      });
+    }, 600);
+  }
+
+  function loadNextQuestion() {
+    if (current < gradeQuestions.length - 1) {
+      current++;
+      renderQuestion();
+    } else {
+      // All questions completed
+      document.getElementById("question-box").classList.add("hidden");
+      document.getElementById("submit-btn").classList.add("hidden");
+      document.getElementById("prev-btn").classList.add("hidden");
+      document.getElementById("level-complete").classList.remove("hidden");
+      
+      // Add congratulatory message to chat
+      const congratsMessages = [
+        "* You completed the level! 🎉\n* Time to celebrate your success! 🎊",
+        "* Level complete! 🏆\n* You're a math champion!",
+        "* Amazing work! 🌟\n* You've mastered this level!"
+      ];
+      const randomMsg = congratsMessages[Math.floor(Math.random() * congratsMessages.length)];
+      addChatMessage(randomMsg, 'bot');
+      chatHistory.push({
+        role: "assistant",
+        content: randomMsg
+      });
+    }
+  }
+
+  function loadPreviousQuestion() {
+    if (current > 0) {
+      current--;
+      renderQuestion();
+    }
+  }
+
+  // Timer
+  let timerMinutes = 15, timerSeconds = 0;
+  function updateTimer() {
+    const timerDiv = document.getElementById("timer");
+    timerDiv.innerHTML = `<i class="fas fa-clock mr-2"></i><span>${String(timerMinutes).padStart(2, '0')}:${String(timerSeconds).padStart(2, '0')}</span>`;
+    if (timerMinutes === 0 && timerSeconds === 0) {
+      // Time's up message in chat
+      addChatMessage("* Time's up! ⏰\n* Great effort on the quiz!\n* Let's review what we learned.", 'bot');
+      chatHistory.push({
+        role: "assistant",
+        content: "* Time's up! ⏰\n* Great effort on the quiz!\n* Let's review what we learned."
+      });
+      
+      // Show time up message
+      document.getElementById("question-box").innerHTML = `
+        <div class="text-center py-10">
+          <div class="w-20 h-20 rounded-full bg-red-500 flex items-center justify-center mx-auto mb-4">
+            <i class="fas fa-clock text-white text-3xl"></i>
+          </div>
+          <h2 class="text-2xl font-bold dark:text-white text-gray-800 mb-2 fun-text">Time's Up!</h2>
+          <p class="dark:text-gray-300 text-gray-600 mb-6 fun-text">Great effort! Let's review what we learned.</p>
+          <button onclick="location.reload()" class="bg-gradient-to-r from-purple-500 to-pink-500 text-white px-6 py-2 rounded-lg hover:shadow-lg transition-all duration-300 fun-text">
+            <i class="fas fa-redo mr-2"></i> Try Again
+          </button>
+        </div>
+      `;
+      document.getElementById("submit-btn").classList.add("hidden");
+      document.getElementById("prev-btn").classList.add("hidden");
+    } else {
+      if (timerSeconds === 0) {
+        timerMinutes--;
+        timerSeconds = 59;
+      } else {
+        timerSeconds--;
+      }
+      setTimeout(updateTimer, 1000);
+    }
+  }
+
+  // Initialize
+  renderQuestion();
+  updateTimer();
+</script>
+</body>
+</html>

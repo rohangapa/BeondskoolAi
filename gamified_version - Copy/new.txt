@@ -1,0 +1,21 @@
+ // For Global Communication Olympiad
+registration cutoff date :- 30th july , 30th august , 30th september
+exam date :- 30th september, 30th october, 30th november
+
+//Global STEM Olympiad
+registration cutoff date :- 30th july , 30th august , 30th september
+exam date :- 30th september, 30th october, 30th november
+
+//Global Financial Literacy Olympiad
+registration cutoff date :- 30th july , 30th august , 30th september
+exam date :- 30th september, 30th october, 30th november
+
+
+we have to redirect the dates of the school registrated gso_registrated to the student registration page 
+
+
+we have to add only selected gso_registrated which comes from school registrations to student registrations
+
+
+
+at last we have to sent the mail of student registration
